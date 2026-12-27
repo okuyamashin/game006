@@ -8,29 +8,35 @@ const MAX_LINES = 20;
 
 export class Session {
   constructor({ length = 4, human = 0, seed, players } = {}) {
-    this.human = human;
     this.players = players || [0, 1, 2, 3].map(() => createStrongPlayer());
     this.cache = new WeakMap();
     this.start(length, seed);
+    this.human = human;
   }
 
   start(length, seed) {
+    this.human = 0;
     this.state = newGame({ length, ...(seed === undefined ? {} : { seed }) });
     this.decisions = []; // 今の進行での自分の判断
     this.lines = []; // やり直す前の進行
     this.nextId = 1;
   }
 
-  legal() { return legalActions(this.state)[this.human] || []; }
+  legal() {
+    if (this.state.phase === 'roundEnd') return [{ type: 'next' }];
+    return legalActions(this.state)[this.human] || [];
+  }
 
   // 他家の応答が済み、自分の番なら true
   waiting() {
+    if (this.state.phase === 'roundEnd') return true;
     const seats = Object.keys(legalActions(this.state)).map(Number);
     return seats.length === 0 || (seats.length === 1 && seats[0] === this.human);
   }
 
   // 他家を1手だけ進める。進めたら { seat, action }、自分の番なら null
   stepOthers() {
+    if (this.state.phase === 'roundEnd') return null;
     const seat = Object.keys(legalActions(this.state)).map(Number).find((p) => p !== this.human);
     if (seat === undefined) return null;
     const action = this.players[seat].choose(viewOf(this.state, seat));
@@ -39,16 +45,16 @@ export class Session {
   }
 
   // 今の局面の分析（自分から見える情報だけを使う）
-  analyze(state = this.state) {
-    if (!['discard', 'call'].includes(state.phase) || !legalActions(state)[this.human]) return null;
-    let a = this.cache.get(state);
-    if (!a) { a = evaluate(viewOf(state, this.human)); this.cache.set(state, a); }
-    return a;
+  analyze(state = this.state, seat = this.human) {
+    if (!['discard', 'call'].includes(state.phase) || !legalActions(state)[seat]) return null;
+    if (!this.cache.has(state)) this.cache.set(state, {});
+    const bySeat = this.cache.get(state);
+    return (bySeat[seat] ||= evaluate(viewOf(state, seat)));
   }
 
   act(action, { record = true } = {}) {
     const before = this.state, choices = this.legal();
-    const after = applyAction(before, this.human, action);
+    const after = applyAction(before, action.type === 'next' ? 0 : this.human, action);
     if (record && action.type !== 'next' && choices.length > 1) {
       this.decisions.push({ state: before, action, review: this.review(before, action) });
     }
@@ -100,15 +106,21 @@ export class Session {
     return true;
   }
 
+  // 牌譜などの途中の局面を引き継いで、seat の席から自分で打つ
+  takeOver(state, seat) {
+    Object.assign(this, { state, human: seat, decisions: [], lines: [] });
+  }
+
   // 保存は今の局の判断だけに絞る
   toJSON() {
     const s = this.state;
-    return { v: 1, state: s, decisions: this.decisions.filter((d) => d.state.kyoku === s.kyoku && d.state.honba === s.honba) };
+    return { v: 1, human: this.human, state: s, decisions: this.decisions.filter((d) => d.state.kyoku === s.kyoku && d.state.honba === s.honba) };
   }
 
   restore(data) {
     if (data?.v !== 1) return false;
     this.state = data.state;
+    this.human = data.human ?? 0;
     this.decisions = data.decisions;
     this.lines = [];
     return true;

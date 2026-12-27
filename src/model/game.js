@@ -37,14 +37,27 @@ export const roundName = (s) => '東南西北'[(s.kyoku >> 2) % 4] + ((s.kyoku %
 export const doraIndicators = (s) => Array.from({ length: s.kans + 1 }, (_, i) => s.wall[LIVE_END + 4 + i * 2]);
 export const uraIndicators = (s) => Array.from({ length: s.kans + 1 }, (_, i) => s.wall[LIVE_END + 5 + i * 2]);
 
-function deal(s) {
+function shuffledWall(s) {
   const wall = Array.from({ length: 136 }, (_, i) => i);
   for (let i = 135; i > 0; i--) {
     const j = Math.floor(nextRandom(s) * (i + 1));
     [wall[i], wall[j]] = [wall[j], wall[i]];
   }
+  return wall;
+}
+
+// 決まった山から1局を始める（牌譜の再現用）。山の並びは deal() と WALL を参照
+export function roundFromWall({ wall, kyoku, honba, sticks, scores, length = 8 }) {
+  const s = { seed: 0, rng: (Math.random() * 2 ** 31) | 0, length, kyoku, honba, sticks, scores: scores.slice(), startDealer: 0 };
+  deal(s, wall.slice());
+  return s;
+}
+// 0-51 配牌（席ごとに13枚）/ 52- ツモ / 122-125 嶺上牌 / 126,128.. ドラ表示 / 127,129.. 裏ドラ表示
+export const WALL = { draw: 52, rinshan: LIVE_END, dora: LIVE_END + 4, ura: LIVE_END + 5 };
+
+function deal(s, wall = shuffledWall(s)) {
   Object.assign(s, {
-    wall, pos: 52, kans: 0,
+    wall, pos: 52, seq: 0, kans: 0,
     hands: SEATS.map((p) => wall.slice(p * 13, p * 13 + 13).sort((a, b) => a - b)),
     melds: [[], [], [], []],
     rivers: [[], [], [], []],
@@ -222,7 +235,7 @@ export function applyAction(state, seat, action) {
     case 'discard': {
       const tsumogiri = action.tile === s.drawn;
       s.hands[seat] = s.hands[seat].filter((t) => t !== action.tile).sort((a, b) => a - b);
-      s.rivers[seat].push({ tile: action.tile, tsumogiri, riichi: !!action.riichi, called: false });
+      s.rivers[seat].push({ tile: action.tile, tsumogiri, riichi: !!action.riichi, called: false, n: s.seq = (s.seq || 0) + 1 }); // n は全員通しの打牌順
       s.ippatsu[seat] = false;
       s.drawn = null;
       s.pending = { seat, tile: action.tile, kind: 'discard', riichi: !!action.riichi };
@@ -274,7 +287,7 @@ function resolveCalls(s) {
     s.hands[caller] = s.hands[caller].filter((t) => !a.tiles.includes(t));
     const kinds = [k, ...a.tiles.map(kindOf)];
     const low = Math.min(...kinds);
-    s.melds[caller].push({ type: a.type, kind: low, tiles: [...a.tiles, tile].sort((x, y) => x - y), from, called: tile });
+    s.melds[caller].push({ type: a.type, kind: low, tiles: [...a.tiles, tile].sort((x, y) => x - y), from, called: tile, at: s.seq || 0 });
     s.ippatsu = [false, false, false, false];
     s.first = false;
     if (a.type === 'minkan') return completeKan(s, caller);

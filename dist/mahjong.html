@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>考える麻雀</title>
-<meta name="claude:search" content="4人打ちリーチ麻雀のゲーム。3人のAIと対局しながら、一手ごとに戻してやり直し、候補の和了率・打点・放銃率を比べて考えられる。緑の雀卓に河と手牌が並び、横に分析・危険度・履歴の欄がある。麻雀の練習、何切る、牌譜検討、mahjong trainer。">
+<meta name="claude:search" content="4人打ちリーチ麻雀のゲーム。3人のAIと対局しながら、一手ごとに戻してやり直し、狙える役と点数、当たり牌の残り枚数、候補の和了率や放銃率を調べられる。相手の捨て牌や鳴きから読めることを一つずつ解説し、音声でも聞ける。天鳳形式の牌譜を貼り付けて一手ずつ追うこともできる。麻雀の練習、何切る、牌譜検討、mahjong trainer。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <style>
@@ -62,6 +62,24 @@ tbody tr{border-top:1px solid #1a5244}tbody tr[data-pick]{cursor:pointer}tbody t
 @media(min-width:960px){main{grid-template-columns:minmax(0,1fr) 440px;min-height:calc(100dvh - 64px)}aside{max-height:calc(100dvh - 64px);overflow:auto}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:4px 3px}.play{padding:8px}.board{min-width:100%}#overlay{position:fixed;z-index:2}.tabs button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.table .why{stroke:#ff8a3d;stroke-width:6}.inl{display:inline-block;width:20px;vertical-align:-6px;margin:0 1px}
+.when{margin:0 0 8px;color:var(--soft)}.warn{background:#5a2414;border-radius:8px;padding:8px 12px;margin:8px 0}#actions .full{width:100%;text-align:center}
+#panel h2{font-size:24px;margin:4px 0 10px;line-height:1.3}#panel h4{font-size:14px;color:var(--soft);margin:12px 0 0}#panel h4+p{margin:2px 0}
+.waits,.forms,.routes,.catalog{list-style:none;margin:8px 0;padding:0}.waits li{display:flex;gap:12px;align-items:center;background:var(--felt);border-radius:8px;padding:10px 12px;margin-bottom:6px}.waits .tile{width:38px}.waits div{flex:1}.waits b{margin-right:10px}.waits small,.routes small,.forms small{display:block;font-size:14px;color:var(--soft)}.waits strong{font-size:18px;color:var(--gold);white-space:nowrap}
+.forms li{position:relative;display:flex;flex-wrap:wrap;gap:0 12px;justify-content:space-between;padding:6px 10px 8px;margin-bottom:4px;background:#0e4036;border-radius:6px;overflow:hidden}.forms li>*{position:relative}.forms .bar{position:absolute;inset:0 auto 0 0;background:#1a5b49}.forms small{width:100%}
+.routes li{border-top:1px solid #1a5244;padding:9px 0}.routes li>div:first-child{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline}.routes strong{color:var(--gold)}.routes li>div:first-child span{margin-left:auto}
+.need{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:5px;font-size:14px}.need em{font-style:normal;width:100%;color:var(--soft)}.need span{display:flex;gap:3px;align-items:center}.need .tile{width:22px}
+.budget{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}.budget dt{font-size:13px;color:var(--soft)}.budget dd{margin:0;font-size:20px;font-weight:700}
+details{border-top:1px solid var(--line);margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}summary::before{content:'＋';margin-right:8px;color:var(--gold)}details[open]>summary::before{content:'－'}.gone{opacity:.4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.chips button{flex:1 1 auto;padding:6px 10px}.chips [aria-pressed=true]{background:var(--ink);color:#0b3b32;font-weight:700}.chips b{margin-left:6px;color:#fff;background:var(--red);border-radius:4px;padding:0 5px;font-size:13px}
+.lesson{background:#fffdf4;color:#1b2430;border-radius:12px;padding:14px 16px 16px}.lesson header{background:none;padding:0;display:flex;justify-content:space-between}.lesson header span,.tag{border-radius:5px;padding:1px 9px;font-size:14px;font-weight:700;background:#0d7a4a;color:#fff}.lesson.strong header span,.tag.strong{background:#1f4e96}.lesson.hint header span,.tag.hint{background:#8a5a10}
+#panel .lesson h4{color:#6a5a2c}.lesson p{font-size:17px;line-height:1.75}.lesson .row{margin-top:16px}.lesson button:not(.main){background:#fff;color:#1b2430;border-color:#a99d78}.lesson .inl{width:24px;vertical-align:-8px;filter:drop-shadow(0 0 1px #8a7d55)}
+.answer{background:var(--felt);border-radius:10px;padding:4px 12px 8px;margin-top:12px}.answer .show .tile{box-shadow:none}#panel>button{margin-top:12px}
+.catalog li{padding:8px 0;border-top:1px solid #1a5244}.catalog .tag{margin-left:10px}.catalog p{margin:2px 0;font-size:15px}
+textarea{display:block;width:100%;font:16px/1.4 inherit;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:10px;margin:4px 0 10px}.left{justify-content:flex-start;align-items:center;margin:8px 0}
+.file{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:#17503f;cursor:pointer}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:3px solid var(--gold)}
+.real{background:var(--ink);color:#0b3b32;border-radius:4px;padding:0 5px;margin-left:4px}#panel select{max-width:220px}
+@media(max-width:600px){.tabs button{padding:6px 5px}}
 </style>
 </head>
 <body>
@@ -84,7 +102,7 @@ tbody tr{border-top:1px solid #1a5244}tbody tr[data-pick]{cursor:pointer}tbody t
     <div id="actions"></div>
   </section>
   <aside>
-    <div class="tabs" role="tablist"><button role="tab" data-tab="think">分析</button><button role="tab" data-tab="danger">相手と危険度</button><button role="tab" data-tab="log">履歴・やり直し</button></div>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="hand">自分の手</button><button role="tab" data-tab="read">相手を読む</button><button role="tab" data-tab="think">分析</button><button role="tab" data-tab="log">履歴</button><button role="tab" data-tab="record">牌譜</button></div>
     <div id="panel"></div>
   </aside>
 </main>
@@ -520,14 +538,27 @@ const roundName = (s) => '東南西北'[(s.kyoku >> 2) % 4] + ((s.kyoku % 4) + 1
 const doraIndicators = (s) => Array.from({ length: s.kans + 1 }, (_, i) => s.wall[LIVE_END + 4 + i * 2]);
 const uraIndicators = (s) => Array.from({ length: s.kans + 1 }, (_, i) => s.wall[LIVE_END + 5 + i * 2]);
 
-function deal(s) {
+function shuffledWall(s) {
   const wall = Array.from({ length: 136 }, (_, i) => i);
   for (let i = 135; i > 0; i--) {
     const j = Math.floor(nextRandom(s) * (i + 1));
     [wall[i], wall[j]] = [wall[j], wall[i]];
   }
+  return wall;
+}
+
+// 決まった山から1局を始める（牌譜の再現用）。山の並びは deal() と WALL を参照
+function roundFromWall({ wall, kyoku, honba, sticks, scores, length = 8 }) {
+  const s = { seed: 0, rng: (Math.random() * 2 ** 31) | 0, length, kyoku, honba, sticks, scores: scores.slice(), startDealer: 0 };
+  deal(s, wall.slice());
+  return s;
+}
+// 0-51 配牌（席ごとに13枚）/ 52- ツモ / 122-125 嶺上牌 / 126,128.. ドラ表示 / 127,129.. 裏ドラ表示
+const WALL = { draw: 52, rinshan: LIVE_END, dora: LIVE_END + 4, ura: LIVE_END + 5 };
+
+function deal(s, wall = shuffledWall(s)) {
   Object.assign(s, {
-    wall, pos: 52, kans: 0,
+    wall, pos: 52, seq: 0, kans: 0,
     hands: SEATS.map((p) => wall.slice(p * 13, p * 13 + 13).sort((a, b) => a - b)),
     melds: [[], [], [], []],
     rivers: [[], [], [], []],
@@ -705,7 +736,7 @@ function applyAction(state, seat, action) {
     case 'discard': {
       const tsumogiri = action.tile === s.drawn;
       s.hands[seat] = s.hands[seat].filter((t) => t !== action.tile).sort((a, b) => a - b);
-      s.rivers[seat].push({ tile: action.tile, tsumogiri, riichi: !!action.riichi, called: false });
+      s.rivers[seat].push({ tile: action.tile, tsumogiri, riichi: !!action.riichi, called: false, n: s.seq = (s.seq || 0) + 1 }); // n は全員通しの打牌順
       s.ippatsu[seat] = false;
       s.drawn = null;
       s.pending = { seat, tile: action.tile, kind: 'discard', riichi: !!action.riichi };
@@ -757,7 +788,7 @@ function resolveCalls(s) {
     s.hands[caller] = s.hands[caller].filter((t) => !a.tiles.includes(t));
     const kinds = [k, ...a.tiles.map(kindOf)];
     const low = Math.min(...kinds);
-    s.melds[caller].push({ type: a.type, kind: low, tiles: [...a.tiles, tile].sort((x, y) => x - y), from, called: tile });
+    s.melds[caller].push({ type: a.type, kind: low, tiles: [...a.tiles, tile].sort((x, y) => x - y), from, called: tile, at: s.seq || 0 });
     s.ippatsu = [false, false, false, false];
     s.first = false;
     if (a.type === 'minkan') return completeKan(s, caller);
@@ -888,7 +919,7 @@ function viewOf(s, seat) {
   });
 }
 
-return { newGame, dealerOf, seatWind, roundWind, remaining, roundName, doraIndicators, uraIndicators, isClosed, isFuriten, chiBanned, legalActions, sameAction, applyAction, ranking, reshuffleWall, viewOf };
+return { newGame, dealerOf, seatWind, roundWind, remaining, roundName, doraIndicators, uraIndicators, roundFromWall, WALL, isClosed, isFuriten, chiBanned, legalActions, sameAction, applyAction, ranking, reshuffleWall, viewOf };
 })();
 // ---- src/ai/danger.js ----
 const m_src_ai_danger_js = (() => {
@@ -1445,29 +1476,35 @@ const MAX_LINES = 20;
 
 class Session {
   constructor({ length = 4, human = 0, seed, players } = {}) {
-    this.human = human;
     this.players = players || [0, 1, 2, 3].map(() => createStrongPlayer());
     this.cache = new WeakMap();
     this.start(length, seed);
+    this.human = human;
   }
 
   start(length, seed) {
+    this.human = 0;
     this.state = newGame({ length, ...(seed === undefined ? {} : { seed }) });
     this.decisions = []; // 今の進行での自分の判断
     this.lines = []; // やり直す前の進行
     this.nextId = 1;
   }
 
-  legal() { return legalActions(this.state)[this.human] || []; }
+  legal() {
+    if (this.state.phase === 'roundEnd') return [{ type: 'next' }];
+    return legalActions(this.state)[this.human] || [];
+  }
 
   // 他家の応答が済み、自分の番なら true
   waiting() {
+    if (this.state.phase === 'roundEnd') return true;
     const seats = Object.keys(legalActions(this.state)).map(Number);
     return seats.length === 0 || (seats.length === 1 && seats[0] === this.human);
   }
 
   // 他家を1手だけ進める。進めたら { seat, action }、自分の番なら null
   stepOthers() {
+    if (this.state.phase === 'roundEnd') return null;
     const seat = Object.keys(legalActions(this.state)).map(Number).find((p) => p !== this.human);
     if (seat === undefined) return null;
     const action = this.players[seat].choose(viewOf(this.state, seat));
@@ -1476,16 +1513,16 @@ class Session {
   }
 
   // 今の局面の分析（自分から見える情報だけを使う）
-  analyze(state = this.state) {
-    if (!['discard', 'call'].includes(state.phase) || !legalActions(state)[this.human]) return null;
-    let a = this.cache.get(state);
-    if (!a) { a = evaluate(viewOf(state, this.human)); this.cache.set(state, a); }
-    return a;
+  analyze(state = this.state, seat = this.human) {
+    if (!['discard', 'call'].includes(state.phase) || !legalActions(state)[seat]) return null;
+    if (!this.cache.has(state)) this.cache.set(state, {});
+    const bySeat = this.cache.get(state);
+    return (bySeat[seat] ||= evaluate(viewOf(state, seat)));
   }
 
   act(action, { record = true } = {}) {
     const before = this.state, choices = this.legal();
-    const after = applyAction(before, this.human, action);
+    const after = applyAction(before, action.type === 'next' ? 0 : this.human, action);
     if (record && action.type !== 'next' && choices.length > 1) {
       this.decisions.push({ state: before, action, review: this.review(before, action) });
     }
@@ -1537,15 +1574,21 @@ class Session {
     return true;
   }
 
+  // 牌譜などの途中の局面を引き継いで、seat の席から自分で打つ
+  takeOver(state, seat) {
+    Object.assign(this, { state, human: seat, decisions: [], lines: [] });
+  }
+
   // 保存は今の局の判断だけに絞る
   toJSON() {
     const s = this.state;
-    return { v: 1, state: s, decisions: this.decisions.filter((d) => d.state.kyoku === s.kyoku && d.state.honba === s.honba) };
+    return { v: 1, human: this.human, state: s, decisions: this.decisions.filter((d) => d.state.kyoku === s.kyoku && d.state.honba === s.honba) };
   }
 
   restore(data) {
     if (data?.v !== 1) return false;
     this.state = data.state;
+    this.human = data.human ?? 0;
     this.decisions = data.decisions;
     this.lines = [];
     return true;
@@ -1665,17 +1708,17 @@ const W = 50, H = 66;
 const SEAT_LABEL = ['あなた', '下家', '対面', '上家'];
 
 const use = (sym, x, y, w, h, cls = '') => `<use href="#${sym}" x="${x}" y="${y}" width="${w}" height="${h}" class="${cls}"/>`
-  + (/last|mark/.test(cls) ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="ring ${/mark/.test(cls) ? 'same' : ''}"/>` : '');
+  + (/last|mark|clue/.test(cls) ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="ring ${/clue/.test(cls) ? 'why' : /mark/.test(cls) ? 'same' : ''}"/>` : '');
 // 横向きの牌（左下を基準に倒す）
 const sideways = (sym, x, bottom, w, h, cls = '') => `<g transform="translate(${x} ${bottom}) rotate(-90)">${use(sym, 0, 0, w, h, cls)}</g>`;
 
-function river(state, seat, mark) {
+function river(state, seat, mark, focus) {
   const last = state.pending?.kind === 'discard' && state.pending.seat === seat ? state.pending.tile : null;
   let x = -153, y = 158, out = '';
   let turned = false;
   state.rivers[seat].forEach((r, i) => {
     if (i === 6 || i === 12) { x = -153; y += H + 3; }
-    const cls = [r.called ? 'called' : '', r.tsumogiri ? 'giri' : '', r.tile === last ? 'last' : '', mark !== null && kindOf(r.tile) === mark ? 'mark' : ''].join(' ');
+    const cls = [r.called ? 'called' : '', r.tsumogiri ? 'giri' : '', r.tile === last ? 'last' : '', mark !== null && kindOf(r.tile) === mark ? 'mark' : '', focus.has(r.tile) ? 'clue' : ''].join(' ');
     // リーチ宣言牌が鳴かれたら次の牌を横にする
     if (r.riichi) turned = true;
     if (turned && !r.called) { out += sideways(symbolOf(r.tile), x, y + H, W, H, cls); x += H + 1; turned = false; } else { out += use(symbolOf(r.tile), x, y, W, H, cls); x += W + 1; }
@@ -1683,12 +1726,12 @@ function river(state, seat, mark) {
   return out;
 }
 
-function meldsOf(state, seat, mark) {
+function meldsOf(state, seat, mark, focus) {
   const w = 34, h = 45.3, base = 462;
   let x = 490, out = '';
   for (const m of state.melds[seat]) {
     const tiles = m.tiles.slice();
-    const cls = (t) => (mark !== null && kindOf(t) === mark ? 'mark' : '');
+    const cls = (t) => (focus.has(t) ? 'clue' : mark !== null && kindOf(t) === mark ? 'mark' : '');
     if (m.type === 'ankan') {
       for (let i = 3; i >= 0; i--) { x -= w; out += use(i === 0 || i === 3 ? 'tb' : symbolOf(tiles[i]), x, base - h, w, h, i === 1 || i === 2 ? cls(tiles[i]) : ''); }
     } else {
@@ -1718,27 +1761,29 @@ function hiddenHand(state, seat, open) {
   }).join('');
 }
 
-function renderTable(state, { human = 0, open = false, mark = null } = {}) {
+function renderTable(state, { human = 0, open = false, mark = null, focus = new Set(), names = null } = {}) {
   let out = '<svg class="table" viewBox="-500 -500 1000 975" role="img" aria-label="麻雀卓">';
   out += '<rect x="-500" y="-500" width="1000" height="975" rx="26" fill="var(--felt)"/><rect x="-484" y="-484" width="968" height="943" rx="16" fill="none" stroke="var(--line)" stroke-width="2"/>';
   for (let d = 0; d < 4; d++) {
     const seat = (human + d) % 4;
     const active = state.turn === seat && state.phase === 'discard';
     out += `<g transform="rotate(${-90 * d})">`;
-    out += river(state, seat, mark) + meldsOf(state, seat, mark);
+    out += river(state, seat, mark, focus) + meldsOf(state, seat, mark, focus);
     if (d) out += hiddenHand(state, seat, open || state.phase === 'roundEnd' && shows(state, seat));
     if (active) out += '<rect x="-120" y="140" width="240" height="6" rx="3" fill="var(--gold)"/>';
     if (state.riichi[seat]) out += '<g><rect x="-60" y="122" width="120" height="11" rx="4" fill="#fffdf4"/><circle cx="0" cy="127.5" r="3" fill="#c4202f"/></g>';
     const wind = '東南西北'[seatWind(state, seat)];
     out += `<text x="-62" y="112" class="wind${seat === dealerOf(state) ? ' dealer' : ''}" text-anchor="middle">${wind}</text>`;
     out += `<text x="18" y="111" class="score" text-anchor="middle">${state.scores[seat].toLocaleString()}</text>`;
-    out += `<text x="-385" y="${d ? 408 : 452}" class="who">${SEAT_LABEL[d]}</text>`;
+    out += `<text x="-385" y="${d ? 408 : 452}" class="who">${SEAT_LABEL[d]}${names ? ' ' + escapeText(names[seat]) : ''}</text>`;
     out += '</g>';
   }
   out += `<g><text y="-18" class="round" text-anchor="middle">${roundName(state)}</text><text y="14" class="sub" text-anchor="middle">${state.honba}本場・供託${state.sticks}</text><text y="42" class="sub" text-anchor="middle">残り${Math.max(0, remaining(state))}枚</text></g>`;
   out += '</svg>';
   return out;
 }
+
+const escapeText = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 const shows = (state, seat) => {
   const r = state.result;
@@ -1747,7 +1792,862 @@ const shows = (state, seat) => {
 
 const indicatorsOf = (state) => doraIndicators(state);
 
-return { SEAT_LABEL, renderTable, indicatorsOf };
+return { SEAT_LABEL, renderTable, escapeText, indicatorsOf };
+})();
+// ---- src/ai/plans.js ----
+const m_src_ai_plans_js = (() => {
+// 自分の手から狙える役・点数・当たり牌の残りを調べる。
+//   yakuRoutes(view, hand)  役ごとに「あと何枚」「どの牌が必要で何枚残っているか」
+//   winningHands(view, hand) 聴牌・1向聴のとき、実際にできあがる和了形の役と点数
+const { kindOf, isRed, isYaochu, countKinds, kindName, doraFromIndicator } = m_src_model_tiles_js;
+const { shanten, waitsOf, shantenChiitoi, shantenKokushi } = m_src_model_shanten_js;
+const { evaluateWin, ronPoints, tsumoPoints, basePoints } = m_src_model_score_js;
+const { unseenCounts } = m_src_ai_danger_js;
+
+const INF = 99;
+const any = () => true, none = () => false;
+
+// 使ってよい順子・刻子・雀頭を rule で絞って、sets 面子 + 雀頭に足りない枚数を求める
+const cache = new Map();
+function table(c, o, len, rule) {
+  let key = rule.id + ':' + o + ':';
+  for (let i = 0; i < len; i++) key += c[o + i];
+  const hit = cache.get(key);
+  if (hit) return hit;
+  let cur = new Uint8Array(90).fill(INF);
+  cur[0] = 0;
+  for (let i = 0; i < len; i++) {
+    const nxt = new Uint8Array(90).fill(INF), have = c[o + i], kind = o + i;
+    const runs = len === 9 && i <= 6 && rule.run(kind) ? 2 : 0, tris = rule.tri(kind) ? 1 : 0, pairs = rule.pair(kind) ? 1 : 0;
+    for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) for (let p = 0; p < 2; p++) for (let k = 0; k < 5; k++) {
+      const v = cur[(a * 3 + b) * 10 + p * 5 + k];
+      if (v >= INF) continue;
+      for (let r = 0; r <= runs && k + r <= 4; r++) for (let t = 0; t <= tris && k + r + t <= 4; t++) for (let q = 0; q <= pairs && q + p < 2; q++) {
+        const use = a + b + r + 3 * t + 2 * q;
+        if (use > 4) continue;
+        const j = (b * 3 + r) * 10 + (p + q) * 5 + k + r + t, cost = v + Math.max(0, use - have);
+        if (cost < nxt[j]) nxt[j] = cost;
+      }
+    }
+    cur = nxt;
+  }
+  const out = cur.slice(0, 10);
+  if (cache.size > 60000) cache.clear();
+  cache.set(key, out);
+  return out;
+}
+function restricted(c, sets, rule) {
+  let acc = null;
+  for (const [o, len] of [[0, 9], [9, 9], [18, 9], [27, 7]]) {
+    const x = table(c, o, len, rule);
+    if (!acc) { acc = x; continue; }
+    const r = new Uint8Array(10).fill(INF);
+    for (let i = 0; i <= sets; i++) for (let j = 0; i + j <= sets; j++) {
+      r[i + j] = Math.min(r[i + j], acc[i] + x[j]);
+      r[5 + i + j] = Math.min(r[5 + i + j], acc[5 + i] + x[j], acc[i] + x[5 + j]);
+    }
+    acc = r;
+  }
+  return acc[5 + sets];
+}
+
+const ALL = { id: 'all', run: any, tri: any, pair: any };
+const simple = (k) => !isYaochu(k);
+const groupTiles = (g) => (g.t === 'run' ? [g.k, g.k + 1, g.k + 2] : g.t === 'pair' ? [g.k, g.k] : [g.k, g.k, g.k]);
+
+function definitions(view) {
+  const yakuhai = (k) => (k >= 31 ? 1 : 0) + (k === 27 + view.roundWind ? 1 : 0) + (k === 27 + view.seatWinds[view.seat] ? 1 : 0);
+  const pinfu = { id: `pinfu${view.roundWind}${view.seatWinds[view.seat]}`, run: any, tri: none, pair: (k) => !yakuhai(k) };
+  const defs = [
+    { name: '立直', note: '鳴かずに聴牌して宣言。どんな形でも役になる', han: [1, 0], rule: ALL, riichi: true },
+    { name: '平和', note: '全部が順子で、雀頭は役牌以外、両面待ち', han: [1, 0], rule: pinfu, fu: 30 },
+    { name: '断幺九', note: '2〜8の数牌だけで作る', han: [1, 1], rule: { id: 'tanyao', run: (k) => k % 9 >= 1 && k % 9 <= 5, tri: simple, pair: simple } },
+    { name: '対々和', note: '全部を刻子（同じ牌3枚）で作る', han: [2, 2], rule: { id: 'toitoi', run: none, tri: any, pair: any }, fu: 40 },
+    { name: '混全帯幺九', note: '全部の面子と雀頭に1・9・字牌が入る', han: [2, 1], rule: { id: 'chanta', run: (k) => k % 9 === 0 || k % 9 === 6, tri: isYaochu, pair: isYaochu } },
+    { name: '純全帯幺九', note: '全部の面子と雀頭に1か9が入る', han: [3, 2], rule: { id: 'junchan', run: (k) => k % 9 === 0 || k % 9 === 6, tri: (k) => k < 27 && isYaochu(k), pair: (k) => k < 27 && isYaochu(k) } },
+    { name: '七対子', note: '2枚組を7種類集める', han: [2, 0], special: (c) => shantenChiitoi(c) + 1, uses: any, fu: 25 },
+    { name: '国士無双', note: '1・9・字牌13種を全部集める', han: [13, 0], special: (c) => shantenKokushi(c) + 1, uses: isYaochu, yakuman: true },
+    { name: '大三元', note: '白・發・中を全部刻子にする', han: [13, 13], rule: ALL, fixed: [31, 32, 33].map((k) => ({ t: 'tri', k })), yakuman: true },
+  ];
+  for (let k = 27; k < 34; k++) if (yakuhai(k)) defs.push({ name: `役牌 ${kindName(k)}`, note: '3枚そろえるだけで役になる。鳴いてもよい', han: [yakuhai(k), yakuhai(k)], rule: ALL, fixed: [{ t: 'tri', k }] });
+  for (let s = 0; s < 3; s++) {
+    const inSuit = (k) => ((k / 9) | 0) === s, name = ['萬子', '筒子', '索子'][s];
+    defs.push({ name: `混一色（${name}）`, note: `${name}と字牌だけで作る`, han: [3, 2], rule: { id: 'hon' + s, run: inSuit, tri: (k) => k >= 27 || inSuit(k), pair: (k) => k >= 27 || inSuit(k) } });
+    defs.push({ name: `清一色（${name}）`, note: `${name}だけで作る`, han: [6, 5], rule: { id: 'chin' + s, run: inSuit, tri: (k) => k < 27 && inSuit(k), pair: (k) => k < 27 && inSuit(k) } });
+    defs.push({ family: 'ittsu', name: `一気通貫（${name}）`, note: `${name}で123・456・789をそろえる`, han: [2, 1], rule: ALL, fixed: [0, 3, 6].map((r) => ({ t: 'run', k: s * 9 + r })) });
+  }
+  for (let r = 0; r < 7; r++) defs.push({ family: 'sanshoku', name: `三色同順（${r + 1}${r + 2}${r + 3}）`, note: '萬子・筒子・索子で同じ数字の順子をそろえる', han: [2, 1], rule: ALL, fixed: [0, 9, 18].map((o) => ({ t: 'run', k: o + r })) });
+  for (let k = 0; k < 27; k++) if (k % 9 <= 6) defs.push({ family: 'iipeiko', name: '一盃口', note: '同じ順子を2組作る', han: [1, 0], rule: ALL, fixed: [{ t: 'run', k }, { t: 'run', k }] });
+  return defs;
+}
+
+// 鳴いた面子と両立するか。両立するなら、残りの面子数と未完成の固定面子を返す
+function fit(def, melds) {
+  if (def.special) return melds.length ? null : { sets: 4, fixed: [] };
+  const fixed = (def.fixed || []).slice();
+  for (const m of melds) {
+    const run = m.type === 'chi';
+    const i = fixed.findIndex((g) => g.k === m.kind && (g.t === 'run') === run);
+    if (i >= 0) fixed.splice(i, 1);
+    else if (!(run ? def.rule.run(m.kind) : def.rule.tri(m.kind))) return null;
+  }
+  const sets = 4 - melds.length - fixed.length;
+  return sets < 0 ? null : { sets, fixed };
+}
+function distance(def, c, f) {
+  if (def.special) return def.special(c);
+  if (!f.fixed.length) return restricted(c, f.sets, def.rule);
+  const rest = c.slice();
+  let lack = 0;
+  for (const g of f.fixed) for (const k of groupTiles(g)) { if (rest[k] > 0) rest[k]--; else lack++; }
+  return lack + restricted(rest, f.sets, def.rule);
+}
+
+const doraKinds = (view) => view.indicators.map((t) => doraFromIndicator(kindOf(t)));
+
+function yakuRoutes(view, hand = view.hand) {
+  const c = countKinds(hand), melds = view.melds[view.seat], unseen = unseenCounts(view);
+  const closed = melds.every((m) => m.type === 'ankan'), dealer = view.seat === view.dealer;
+  const fastest = Math.max(1, shanten(c, melds.length) + 1);
+  const doras = doraKinds(view), owned = [...hand, ...melds.flatMap((m) => m.tiles)];
+  const best = new Map();
+  for (const def of definitions(view)) {
+    const han = def.han[closed ? 0 : 1];
+    if (!han) continue;
+    const f = fit(def, melds);
+    if (!f) continue;
+    // 固定した牌が場に出尽くしていたら作れない
+    if (f.fixed.length) {
+      const need = {};
+      for (const g of f.fixed) for (const k of groupTiles(g)) need[k] = (need[k] || 0) + 1;
+      if (Object.entries(need).some(([k, n]) => c[k] + unseen[k] < n)) continue;
+    }
+    const d = distance(def, c, f);
+    if (d > Math.min(6, fastest + (def.yakuman ? 1 : 2))) continue;
+    const key = def.family || def.name, prev = best.get(key);
+    if (!prev || d < prev.distance) best.set(key, { def, f, distance: d, han });
+  }
+  const out = [];
+  for (const { def, f, distance: d, han } of best.values()) {
+    const tiles = [];
+    for (let k = 0; k < 34; k++) {
+      if (!unseen[k] || c[k] >= 4) continue;
+      c[k]++;
+      if (distance(def, c, f) < d) tiles.push({ kind: k, rem: unseen[k] });
+      c[k]--;
+    }
+    if (d > 0 && !tiles.length) continue;
+    // 決まった牌が要る役（役牌・三色など）は、まだ持っていない分だけを取り出す
+    const rest = c.slice(), key = new Map();
+    for (const g of f.fixed) for (const k of groupTiles(g)) { if (rest[k] > 0) rest[k]--; else key.set(k, (key.get(k) || 0) + 1); }
+    const uses = def.uses || ((k) => def.rule.pair(k) || def.rule.tri(k) || [k, k - 1, k - 2].some((x) => x >= 0 && x < 27 && x % 9 <= 6 && ((x / 9) | 0) === ((k / 9) | 0) && def.rule.run(x)));
+    let dora = 0;
+    for (const t of owned) if (uses(kindOf(t))) dora += (isRed(t) ? 1 : 0) + doras.filter((x) => x === kindOf(t)).length;
+    const points = (h, fu) => ronPoints(basePoints(h, fu, def.yakuman ? 1 : 0), dealer);
+    const base = han + dora, withRiichi = base + (closed && !def.riichi ? 1 : 0);
+    out.push({
+      name: def.name, note: def.note, han, dora, distance: d, tiles, fixed: f.fixed.length > 0, key: [...key].map(([kind, need]) => ({ kind, need, rem: unseen[kind] })), remaining: tiles.reduce((a, x) => a + x.rem, 0),
+      callable: def.han[1] > 0, openHan: def.han[1], yakuman: !!def.yakuman,
+      points: points(withRiichi, def.fu || (closed ? 40 : 30)),
+      openPoints: closed && def.han[1] && !def.yakuman ? points(def.han[1] + dora, def.fu === 40 ? 40 : 30) : null,
+    });
+  }
+  return out.sort((a, b) => a.distance - b.distance || b.han - a.han || b.remaining - a.remaining);
+}
+
+// 13枚換算の手を完成まで追い、できあがる形を役の組み合わせごとにまとめる
+function winningHands(view, hand = view.hand) {
+  const melds = view.melds[view.seat], unseen = unseenCounts(view);
+  const closed = melds.every((m) => m.type === 'ankan'), dealer = view.seat === view.dealer;
+  const n = melds.length, full = countKinds(hand), doras = doraKinds(view);
+  const s = shanten(full, n), reds = new Set(hand.filter(isRed).map(kindOf));
+  const meldTiles = melds.flatMap((m) => m.tiles);
+  const canRiichi = closed && (view.riichi[view.seat] || (view.remaining >= 4 && view.scores[view.seat] >= 1000));
+  const furitenBy = new Set(view.rivers[view.seat].map((r) => kindOf(r.tile)));
+  const seen = new Map();
+
+  const finish = (c, w, weight, list) => {
+    c[w]++;
+    let red = 0, dora = 0;
+    for (const k of reds) if (c[k]) red++;
+    for (const t of meldTiles) { if (isRed(t)) red++; dora += doras.filter((d) => d === kindOf(t)).length; }
+    for (const d of doras) dora += c[d];
+    const base = { counts: c, melds, win: w, seatWind: view.seatWinds[view.seat], roundWind: view.roundWind, red, dora, ura: 0 };
+    const riichi = view.riichi[view.seat] || (canRiichi ? 1 : 0);
+    const ron = evaluateWin({ ...base, tsumo: false, riichi }), dama = evaluateWin({ ...base, tsumo: false, riichi: view.riichi[view.seat] });
+    const tsumo = evaluateWin({ ...base, tsumo: true, riichi });
+    c[w]--;
+    list({ kind: w, weight, rem: unseen[w], ron: ron && { ...ron, points: ronPoints(ron.base, dealer) }, dama: dama && { ...dama, points: ronPoints(dama.base, dealer) }, tsumo: tsumo && { ...tsumo, points: tsumoPoints(tsumo.base, dealer).total } });
+  };
+
+  const explore = (c, sh, visit) => {
+    if (sh === 0) {
+      for (const w of waitsOf(c, n)) visit(c, w, unseen[w]);
+      return;
+    }
+    for (let k = 0; k < 34; k++) {
+      if (!unseen[k] || c[k] >= 4) continue;
+      c[k]++;
+      if (shanten(c, n) < sh) for (let d = 0; d < 34; d++) {
+        if (!c[d] || d === k) continue;
+        c[d]--;
+        if (shanten(c, n) === 0) for (const w of waitsOf(c, n)) visit(c, w, unseen[k] * unseen[w]);
+        c[d]++;
+      }
+      c[k]--;
+    }
+  };
+
+  const fourteen = hand.length % 3 === 2;
+  if (s < 0) return { shanten: s, waits: [], forms: [] };
+  if (s > 1) return { shanten: s, waits: null, forms: [] };
+  const waits = [];
+  const visit = (c, w, weight) => {
+    if (!weight && s > 0) return;
+    const key = String.fromCharCode(w, ...c);
+    if (seen.has(key)) return;
+    seen.set(key, 1);
+    finish(c, w, weight, (r) => {
+      waits.push(r);
+    });
+  };
+  if (fourteen) {
+    for (let d = 0; d < 34; d++) {
+      if (!full[d]) continue;
+      full[d]--;
+      if (shanten(full, n) === s) explore(full, s, visit);
+      full[d]++;
+    }
+  } else explore(full, s, visit);
+
+  const forms = new Map();
+  let total = 0;
+  for (const r of waits) {
+    if (!r.weight) continue;
+    const e = r.ron || r.tsumo;
+    const names = e ? e.yaku.map((y) => y.name).filter((x) => !/ドラ|門前清自摸和/.test(x)) : [];
+    const id = e ? names.join('・') || 'ツモのみ' : '役なし';
+    const f = forms.get(id) || { name: id, weight: 0, low: Infinity, high: 0, han: 0, waits: new Map() };
+    total += r.weight;
+    f.weight += r.weight;
+    if (e) { f.low = Math.min(f.low, e.points); f.high = Math.max(f.high, e.points); f.han = Math.max(f.han, e.han); }
+    f.waits.set(r.kind, r.rem);
+    forms.set(id, f);
+  }
+  const list = [...forms.values()].map((f) => ({ ...f, share: f.weight / total, low: f.high ? f.low : 0, waits: [...f.waits].map(([kind, rem]) => ({ kind, rem })) }))
+    .sort((a, b) => b.share - a.share);
+  return {
+    shanten: s, forms: list, waits: s === 0 && !fourteen ? waits : null,
+    furiten: s === 0 && !fourteen && (view.furiten || waits.some((w) => furitenBy.has(w.kind))),
+  };
+}
+
+// 山と見えていない牌の枚数
+function tileBudget(view) {
+  const unseen = unseenCounts(view), total = unseen.reduce((a, b) => a + b, 0);
+  const others = view.handSizes.reduce((a, n, i) => a + (i === view.seat ? 0 : n), 0);
+  return { unseen, total, wall: view.remaining, others, dead: total - others - view.remaining, draws: Math.ceil(view.remaining / 4), inWall: view.remaining / Math.max(1, total) };
+}
+
+return { yakuRoutes, winningHands, tileBudget };
+})();
+// ---- src/ai/reading.js ----
+const m_src_ai_reading_js = (() => {
+// 相手の捨て牌・鳴きから読めることを、言葉で説明する。使うのは公開情報（viewOf の結果）だけ。
+// 各項目: { level, title, see: 見えること, think: 考えられること, use: 使い方, tiles: 根拠になる牌の id }
+// 文中の [[k]] は牌の種類 k。画面では絵、読み上げでは読みに置き換える。
+const { kindOf, isRed, isYaochu, isHonor, doraFromIndicator } = m_src_model_tiles_js;
+const { readOpponents, unseenCounts } = m_src_ai_danger_js;
+
+const LEVELS = { sure: '確実', strong: '有力', hint: '気配' };
+const RANK = { sure: 0, strong: 1, hint: 2 };
+const SUITS = ['萬子', '筒子', '索子'];
+const T = (k) => `[[${k}]]`;
+const list = (ks, max = 9) => ks.slice(0, max).map(T).join('') + (ks.length > max ? 'など' : '');
+const uniq = (a) => [...new Set(a)];
+const suit = (k) => (k >= 27 ? 3 : (k / 9) | 0);
+const middle = (k) => k < 27 && k % 9 >= 2 && k % 9 <= 6;
+
+function readTable(view) {
+  const unseen = unseenCounts(view), foes = readOpponents(view, unseen);
+  return {
+    table: tableNotes(view, unseen),
+    foes: foes.map((o) => ({ seat: o.seat, tenpai: o.tenpai, loss: o.loss, riichi: o.riichi, notes: foeNotes(view, o, unseen) })),
+  };
+}
+
+function foeNotes(view, o, unseen) {
+  const { seat } = o, river = view.rivers[seat], melds = view.melds[seat].filter((m) => m.type !== 'ankan');
+  const notes = [];
+  const add = (level, title, see, think, use, tiles = []) => notes.push({ level, title, see, think, use, tiles });
+  const doras = view.indicators.map((t) => doraFromIndicator(kindOf(t)));
+  const own = uniq(river.map((r) => kindOf(r.tile)));
+  const turn = river.length;
+  const yakuhai = (k) => k >= 31 || k === 27 + view.roundWind || k === 27 + view.seatWinds[seat];
+  const threat = o.riichi || o.tenpai >= 0.3;
+
+  // --- リーチ ---
+  const ri = river.findIndex((r) => r.riichi);
+  if (o.riichi && ri >= 0) {
+    const at = ri + 1, r = river[ri], k = kindOf(r.tile);
+    add('sure', `${at}巡目のリーチ`, `${at}巡目に${T(k)}を切ってリーチしました。聴牌は確定です。`,
+      at <= 6 ? '早いリーチです。捨て牌が少なく、待ちを絞る手がかりはあまりありません。' : at >= 12 ? '遅いリーチです。待ちが悪くても勝負してきた可能性や、他家を止めたい狙いも考えられます。' : '標準的な速さのリーチです。両面待ちが一番多い、と考えておくのが基本です。',
+      '自分の手が遠いなら、まず現物から切ります。攻め返すのは、聴牌か、高くて良い形の1向聴が目安です。', [r.tile]);
+    if (!r.tsumogiri && k < 27) {
+      const near = [k - 2, k - 1, k + 1, k + 2].filter((x) => x >= 0 && suit(x) === suit(k) && !o.safe.has(x));
+      if (near.length) add('hint', '宣言牌のまわり', `リーチの瞬間に手の中から${T(k)}が出ました。`, `最後まで持っていた牌なので、近くの形と関係していたかもしれません。たとえば隣の牌とくっついた形から、余った1枚を切った場合です。`, `${list(near)}は、少しだけ注意度を上げます。ただし、ただの安全牌だった場合もあります。`, [r.tile]);
+    }
+    const passed = view.passed[seat].filter((x) => !own.includes(x));
+    if (passed.length) add('sure', 'リーチ後に通った牌', `リーチのあと、ほかの人が切った${list(passed)}にロンがかかりませんでした。`, 'リーチ後に見逃すと、その牌ではもうロンできません（フリテン）。だから今後も当たりません。', `${list(passed)}は、この人には完全に安全です。`);
+  }
+
+  // --- 現物と筋と壁 ---
+  if (own.length && threat) {
+    add('sure', '自分で切った牌では当たれない', `この人の捨て牌は${list(own)}です。`, '自分が切った牌を含む待ちでは、ロン和了できません。これがフリテンのルールです。', `あなたの手にこの中の牌があれば、この人には必ず通ります。`, river.map((r) => r.tile).slice(0, 18));
+    const suji = [];
+    for (let k = 0; k < 27; k++) {
+      if (o.safe.has(k)) continue;
+      const r = k % 9, sides = [...(r >= 3 ? [k - 3] : []), ...(r <= 5 ? [k + 3] : [])];
+      if (sides.every((x) => o.safe.has(x))) suji.push(k);
+    }
+    if (suji.length) {
+      const why = river.filter((r) => suji.some((k) => k % 9 !== kindOf(r.tile) % 9 && suit(k) === suit(kindOf(r.tile)) && Math.abs(k - kindOf(r.tile)) === 3)).map((r) => r.tile);
+      add('strong', '筋で両面待ちが消える', `切られた牌から3つ離れた${list(suji)}が「筋」です。`, '両面待ちは、3つ離れた2種類で待つ形です。片方が当たらないなら、もう片方でもロンできません。一番多い両面待ちが消えるので、危険度が下がります。', `現物がないときの次の候補です。ただし嵌張・辺張・双碰・単騎の待ちには当たります。`, why);
+    }
+  }
+
+  // --- 切る順番 ---
+  const early = river.slice(0, 5);
+  if (turn >= 4) {
+    const mids = early.filter((r) => middle(kindOf(r.tile)));
+    const honors = early.filter((r) => isHonor(kindOf(r.tile)));
+    if (mids.length >= 3) {
+      add('hint', '真ん中の牌を早く切っている', `最初の5巡で、使いやすい中ほどの牌${list(mids.map((r) => kindOf(r.tile)))}を切りました。`, '普通は字牌や端から切ります。逆なら、国士無双・チャンタ・染め手・七対子など、特別な手か、すでに形が決まった速い手かもしれません。', '字牌や1・9を「安全そう」と思い込まないほうが無難です。', mids.map((r) => r.tile));
+    } else if (honors.length >= 3) {
+      add('hint', '字牌からの普通の進行', `序盤に字牌${list(honors.map((r) => kindOf(r.tile)))}を切りました。`, '数牌を中心に、平和や断幺九のような素直な手を作っていると考えるのが自然です。', '中ほどの数牌が主な危険牌になります。', honors.map((r) => r.tile));
+    }
+    const first = early.find((r) => middle(kindOf(r.tile)) && !r.tsumogiri);
+    if (first && threat && mids.length < 3) {
+      const k = kindOf(first.tile), r = k % 9;
+      const outside = (r <= 4 ? [k - 2, k - 1] : [k + 1, k + 2]).filter((x) => x >= 0 && suit(x) === suit(k) && !o.safe.has(x));
+      if (outside.length) add('hint', '早切りの外側', `序盤のうちに手の中から${T(k)}を切りました。`, `もし外側の${list(outside)}を使う形があったなら、つながる${T(k)}を残しておくはずです。だから、その外側は持っていない可能性が上がります。`, `${list(outside)}は少し安全寄りです。筋や現物ほどは信用しません。`, [first.tile]);
+    }
+  }
+  // 少ない色
+  if (turn >= 6 && o.flush < 0) {
+    const n = [0, 0, 0, 0];
+    for (const r of river) n[suit(kindOf(r.tile))]++;
+    const nums = n[0] + n[1] + n[2], s = [0, 1, 2].sort((a, b) => n[a] - n[b])[0], other = [0, 1, 2].filter((x) => x !== s);
+    const blocked = melds.some((m) => m.kind < 27 && suit(m.kind) !== s);
+    if (nums >= 5 && n[s] === 0 && !blocked) {
+      add(n[3] <= 1 && turn >= 8 ? 'strong' : 'hint', `${SUITS[s]}が1枚も出ていない`, `${turn}枚切って、${SUITS[s]}が0枚です。`, `${SUITS[s]}を集めているか、たまたま${SUITS[s]}の形が良くて切る必要がないか、のどちらかです。${n[3] <= 1 ? '字牌も少ないので、混一色の気配があります。' : '字牌は切っているので、混一色とは限りません。'}`, `${SUITS[s]}は待ちになりやすい色です。${SUITS[other[0]]}や${SUITS[other[1]]}のほうを先に切ります。`);
+    }
+  }
+
+  // --- 手出しとツモ切り ---
+  if (turn >= 5) {
+    let run = 0;
+    for (let i = turn - 1; i >= 0 && river[i].tsumogiri && !river[i].riichi; i--) run++;
+    if (run >= 3 && !o.riichi) {
+      add('hint', `${run}巡続けてツモ切り`, `引いた牌をそのまま切ることが${run}回続いています。`, '手の中身は変わっていません。もう聴牌している、形が決まって特定の牌を待っている、または良い牌が来ていない、のどれかです。', turn >= 9 ? '中盤以降なので、黙って聴牌している可能性も頭に入れます。' : 'まだ序盤なので、強く警戒するほどではありません。', river.slice(-run).map((r) => r.tile));
+    }
+    const last = river.at(-1);
+    if (!o.riichi && !last.tsumogiri && turn >= 5) {
+      let before = 0;
+      for (let i = turn - 2; i >= 0 && river[i].tsumogiri; i--) before++;
+      const k = kindOf(last.tile);
+      if (before >= 3) add('strong', 'ツモ切りの後の手出し', `${before}巡ツモ切りが続いたあと、手の中から${T(k)}を切りました。`, '有効な牌を引いて、手が1つ進んだ合図です。聴牌したか、待ちが良くなったかもしれません。', 'ここから警戒を一段上げます。', [last.tile]);
+      else if (turn >= 8 && isHonor(k)) add('hint', '終盤まで持っていた字牌を手放した', `${turn}巡目に、手の中から${T(k)}を切りました。`, '字牌は安全牌として残されることが多い牌です。それが要らなくなったなら、手が聴牌かその一歩手前まで進んだのかもしれません。', '次の1、2巡に切られる牌とリーチに注目します。', [last.tile]);
+    }
+    // 対子落とし・ターツ落とし
+    for (let i = turn - 2; i >= Math.max(0, turn - 5); i--) {
+      const a = river[i], b = river[i + 1], x = kindOf(a.tile), y = kindOf(b.tile);
+      if (a.tsumogiri || b.tsumogiri || a.riichi || b.riichi) continue;
+      if (x === y) { add('hint', '同じ牌を2枚続けて切った', `${T(x)}を2枚、続けて手の中から切りました。`, '対子を崩しています。雀頭がほかにある、順子の手に決めた、または守りに入って安全牌を切っている、などが考えられます。', '対々和や七対子の可能性は下がります。直前に誰かが攻めているなら、オリのサインかもしれません。', [a.tile, b.tile]); break; }
+      if (x < 27 && suit(x) === suit(y) && Math.abs(x - y) <= 2) { add('hint', '並んだ2枚を続けて切った', `${T(x)}と${T(y)}を続けて手の中から切りました。`, 'あと1枚で順子になる形を、わざわざ捨てています。もっと良い形がそろっているか、攻めるのをやめたか、どちらかです。', '余裕のある手なら残りの待ちは良い形です。別の色を警戒します。', [a.tile, b.tile]); break; }
+    }
+  }
+
+  // --- ドラ ---
+  const cutDora = river.filter((r) => doras.includes(kindOf(r.tile)) || isRed(r.tile));
+  if (cutDora.length) add(cutDora.at(-1).tsumogiri ? 'hint' : 'strong', 'ドラを切った', `点数の高くなる${list(uniq(cutDora.map((r) => kindOf(r.tile))))}を手放しました。`, '高くなる牌を捨てても惜しくない状態です。形が決まった手、つまり聴牌か1向聴が近い、または速さを優先しています。', '打点は下がりますが、手の進みは早いと見ておきます。', cutDora.map((r) => r.tile));
+
+  // --- 鳴き ---
+  if (melds.length) {
+    const all = melds.flatMap((m) => m.tiles), kinds = all.map(kindOf);
+    const yk = melds.filter((m) => m.type !== 'chi' && yakuhai(m.kind));
+    const ids = all;
+    if (yk.length) add('sure', '役牌を鳴いた', `${list(yk.map((m) => m.kind))}を鳴いています。`, 'これだけで役が確定しました。残りはどんな形でも和了できるので、とにかく速い手です。', '待ちの形に制限がありません。1・9や字牌も当たりえます。', yk.flatMap((m) => m.tiles));
+    if (o.flush >= 0) add('strong', `${SUITS[o.flush]}の染め手`, `鳴いた牌が${SUITS[o.flush]}と字牌だけで、${SUITS[o.flush]}をほとんど切っていません。`, '混一色や清一色の可能性が高い形です。鳴いても2翻から5翻あり、高くなりやすい手です。', `${SUITS[o.flush]}と、まだ見えていない字牌を切らないようにします。ほかの色は比較的安全です。`, ids);
+    if (!yk.length) {
+      if (melds.length >= 2 && melds.every((m) => m.type !== 'chi')) add('strong', '対々和の気配', `${melds.length}つともポンです。`, '全部を3枚組にする対々和が考えられます。待ちは双碰か単騎なので、筋は役に立ちません。', '場に1枚も出ていない牌を避け、2枚以上見えている牌を選びます。', ids);
+      if (kinds.every((k) => !isYaochu(k)) && o.flush < 0) add('strong', '断幺九が本命', `鳴いた牌が2から8だけです。役牌はありません。`, '鳴いた手にも役が必要です。一番ありそうなのは断幺九です。', '断幺九なら、1・9・字牌では当たりません。3から7の中ほどを警戒します。', ids);
+      else if (o.flush < 0 && !(melds.length >= 2 && melds.every((m) => m.type !== 'chi'))) add('hint', '役がまだ見えない鳴き', `${list(uniq(kinds))}を鳴きましたが、役が確定していません。`, '断幺九は消えています。役牌を手の中に持っている、三色同順・一気通貫・チャンタを狙っている、あるいは混一色へ向かう途中、などが候補です。', `まだ出ていない役牌（${list([27 + view.roundWind, 27 + view.seatWinds[seat], 31, 32, 33].filter((k, i, a) => a.indexOf(k) === i && unseen[k] >= 2)) || '残りわずか'}）を切るときは、鳴かれることも考えます。`, ids);
+    }
+    const chi = melds.filter((m) => m.type === 'chi').at(-1);
+    if (chi) {
+      const c = kindOf(chi.called), rest = chi.tiles.filter((t) => t !== chi.called).map(kindOf).sort((a, b) => a - b), at = turn && river.filter((r) => r.n < chi.at).length + 1;
+      const shape = rest[1] - rest[0] === 2 ? '嵌張' : rest[0] % 9 === 0 || rest[1] % 9 === 8 ? '辺張' : '両面';
+      add('hint', `${shape}からのチー`, `${list(rest)}に${T(c)}をチーしました。もとは${shape}の形です。`, shape === '両面' ? '両面は自分でも引きやすい形です。それでも鳴いたなら、早く聴牌したい、点数が十分ある、または親を流したいなどの理由がありそうです。' : `${shape}は自力で埋めにくい弱点です。そこが片づいたので、残りは良い形かもしれません。`, at <= 5 ? '早い鳴きなので、手は進んでいても聴牌まではまだ距離があることも多いです。' : '中盤以降の鳴きなので、聴牌か1向聴を想定します。', chi.tiles);
+    }
+    const lastMeld = melds.at(-1), cut = river.find((r) => r.n > lastMeld.at);
+    if (cut && kindOf(cut.tile) < 27 && threat) {
+      const k = kindOf(cut.tile), near = [k - 2, k - 1, k + 1, k + 2].filter((x) => x >= 0 && suit(x) === suit(k) && !o.safe.has(x));
+      if (near.length) add('hint', '鳴いた直後に切った牌の近く', `鳴いて、すぐ${T(k)}を切りました。`, '鳴いたときに切る牌は、残した形の隣にあることがよくあります。', `${list(near)}に注意します。`, [cut.tile]);
+    }
+    let dora = 0;
+    for (const t of all) dora += (isRed(t) ? 1 : 0) + doras.filter((d) => d === kindOf(t)).length;
+    if (dora) add('sure', `鳴いた中にドラ${dora}枚`, `見えている面子だけでドラが${dora}枚あります。`, `役と合わせて、少なくとも${dora + 1}翻です。`, `放銃すると高めです。目安は約${(Math.round(o.loss / 100) * 100).toLocaleString()}点です。`, all.filter((t) => isRed(t) || doras.includes(kindOf(t))));
+    if (melds.length >= 3) add('strong', `${melds.length}つ鳴いている`, `手の中に残っているのは${view.handSizes[seat]}枚です。`, 'あと少しで完成です。この巡目なら、聴牌していると考えるほうが安全です。', '手を進めるより、放銃しないことを優先する場面が増えます。', ids);
+  }
+
+  // --- 誰かのリーチへの反応 ---
+  for (let d = 0; d < 4; d++) {
+    if (d === seat || !view.riichi[d]) continue;
+    const decl = view.rivers[d].find((r) => r.riichi);
+    if (!decl?.n) continue;
+    const after = river.filter((r) => r.n > decl.n);
+    if (after.length < 2 || o.riichi) continue;
+    const safeAt = (r) => view.rivers.some((q, p) => q.some((x) => kindOf(x.tile) === kindOf(r.tile) && (p === d ? x.n < r.n : x.n > decl.n && x.n < r.n)));
+    const danger = after.filter((r) => !safeAt(r) && !isHonor(kindOf(r.tile)));
+    if (!danger.length) add('strong', 'リーチに対してオリている', `リーチのあと、安全な牌ばかり${after.length}枚切っています。`, '和了を諦めて、守っている可能性が高いです。', 'この人への警戒は下げて、リーチした人に集中できます。', after.map((r) => r.tile));
+    else if (danger.length >= 2) add('strong', 'リーチに対して押している', `リーチのあとも、通っていなかった${list(uniq(danger.map((r) => kindOf(r.tile))))}を切っています。`, '危険を承知で前に出ています。聴牌しているか、高い手が入っているはずです。', 'リーチした人と、この人の両方に安全な牌を探します。', danger.map((r) => r.tile));
+    break;
+  }
+
+  if (!notes.length) add('hint', turn > 6 ? '目立つ特徴がない' : 'まだ手がかりが少ない', turn > 6 ? `${turn}枚切っていますが、切る順番や色に大きな偏りがありません。` : turn ? `まだ${turn}枚しか切られていません。` : 'まだ1枚も切っていません。', turn > 6 ? '素直に手を進めている途中と見るのが自然です。黙って聴牌している可能性だけは、巡目とともに少しずつ上がります。' : '序盤は要らない字牌や端の牌から出るので、普通の捨て牌からは多くを読めません。', '「いつもと違う切り方」が出るまでは、自分の手を進めることに集中して大丈夫です。', river.map((r) => r.tile));
+  return notes.sort((a, b) => RANK[a.level] - RANK[b.level]);
+}
+
+function tableNotes(view, unseen) {
+  const notes = [], add = (level, title, see, think, use, tiles = []) => notes.push({ level, title, see, think, use, tiles });
+  const doras = uniq(view.indicators.map((t) => doraFromIndicator(kindOf(t))));
+  const total = unseen.reduce((a, b) => a + b, 0), mine = view.hand.map(kindOf);
+  const left = Math.ceil(view.remaining / 4);
+  add('sure', `残り${view.remaining}枚、あと約${left}巡`, `山にはツモれる牌が${view.remaining}枚あります。あなたが引けるのは、あと約${left}回です。`,
+    left >= 12 ? '序盤です。まだどの形にも変えられます。' : left >= 6 ? '中盤です。リーチや聴牌が出始める時間帯です。' : '終盤です。鳴いている人や静かな人も、聴牌しているかもしれません。',
+    left >= 12 ? '役と点数を大きめに見て、手を育てます。' : left >= 6 ? '自分が何向聴かを見て、攻めるか守るかを決め始めます。' : '2向聴以上なら、和了よりも放銃しないことを優先します。');
+  for (const d of doras) {
+    const n = unseen[d], have = mine.filter((k) => k === d).length;
+    add(n >= 3 ? 'hint' : 'sure', `ドラ${T(d)}のありか`, `あなたの手に${have}枚、まだ見えていないのが${n}枚です。`, n >= 3 ? 'ほとんどが山か、誰かの手の中です。誰かが2枚以上持っているかもしれません。' : n === 0 ? 'すべて見えています。このドラで急に高くなる人はいません。' : '残りは少なめです。', n ? `${T(d)}を切ると、ポンやロンで高くつきやすいので注意します。` : '安心して打点を見積もれます。');
+  }
+  const wall = [];
+  for (let k = 0; k < 27; k++) if (unseen[k] === 0) wall.push(k);
+  if (wall.length) {
+    const calm = uniq(wall.flatMap((k) => { const r = k % 9; return r === 0 || r === 8 ? [] : r <= 4 ? [k - 1, k - 2].filter((x) => x >= 0 && suit(x) === suit(k) && x < k) : [k + 1, k + 2].filter((x) => suit(x) === suit(k)); })).filter((k) => unseen[k]);
+    add('strong', '4枚見えた牌（壁）', `${list(wall)}は、もう4枚とも見えています。`, 'この牌を使う順子は誰にも作れません。外側の牌を両面で待つこともできなくなります。', calm.length ? `${list(calm)}は、両面待ちに当たりにくくなりました。` : '自分の手でこの牌を待っていたら、別の形に変えます。', view.rivers.flat().filter((r) => wall.includes(kindOf(r.tile))).map((r) => r.tile));
+  }
+  const honors = [31, 32, 33, 27 + view.roundWind].filter((k) => unseen[k] >= 2 && !view.rivers.flat().some((r) => kindOf(r.tile) === k));
+  if (honors.length && left <= 12) add('hint', 'まだ場に出ていない役牌', `${list(honors)}が、まだ1枚も切られていません。`, '中盤まで出ないなら、誰かが2枚持って鳴くのを待っているか、切りにくくて抱えている可能性があります。', '自分に必要がなければ、早いうちに切るか、最後まで持つかを決めます。');
+  const order = [0, 1, 2, 3].sort((a, b) => view.scores[b] - view.scores[a]), rank = order.indexOf(view.seat) + 1, last = view.kyoku >= view.length - 1;
+  const up = rank > 1 ? view.scores[order[rank - 2]] - view.scores[view.seat] : 0, down = rank < 4 ? view.scores[view.seat] - view.scores[order[rank]] : 0;
+  add('sure', '点数の状況', `あなたは${rank}位です。${rank > 1 ? `1つ上とは${up.toLocaleString()}点差。` : ''}${rank < 4 ? `1つ下とは${down.toLocaleString()}点差。` : ''}`, last ? '最終局です。各自が「順位を上げるのに必要な点数」から逆算して打ってきます。負けている人の安い鳴きは少なく、勝っている人は安くても速く和了ろうとします。' : 'まだ局が残っているので、無理に大きな手を作らなくても大丈夫です。', last && up ? `直撃ならおよそ${Math.ceil(up / 2 / 100 + 0.01) * 100}点以上、それ以外なら${(up + 100).toLocaleString()}点前後の加点が目安です。` : '自分だけでなく、相手がなぜ急ぐのか、なぜ待つのかを点数から考えてみます。');
+  return notes;
+}
+
+// 何が手がかりになるかの一覧（局面によらない解説）
+const CATALOG = [
+  ['現物', 'sure', '本人が切った牌、リーチ後に通った牌。その人には絶対に当たりません。'],
+  ['残り枚数', 'sure', '自分の手・河・鳴き・ドラ表示で見えた枚数を4から引くと、残りがわかります。'],
+  ['鳴きの中身', 'sure', '3枚が見えるので、役・ドラ・手の残り枚数がわかります。役牌を鳴けば役は確定です。'],
+  ['点棒と親', 'sure', '勝っている人は速く安く、負けている人は高く。連荘したい親は攻めやすくなります。'],
+  ['筋', 'strong', '4が切れていれば1と7は両面に当たりません。ほかの待ちには当たります。'],
+  ['壁', 'strong', '4枚見えた牌の外側は、順子が作れないので危険が減ります。'],
+  ['手出しとツモ切り', 'strong', '手出しは手が動いた印、ツモ切りは動いていない印です。暗い牌がツモ切りです。'],
+  ['ドラの扱い', 'strong', 'ドラを切ったら、形が決まって速い手かもしれません。'],
+  ['リーチへの反応', 'strong', '安全牌ばかりならオリ、危険牌を切れば勝負手です。'],
+  ['切る順番', 'hint', '字牌、端、中ほどの順が普通です。順番が違うほど特別な手を疑います。'],
+  ['偏った色', 'hint', '1色だけ出てこないなら、その色を集めているかもしれません。'],
+  ['早切りの外側', 'hint', '早く5を切った人は、同じ色の外側を持っていないことが多くなります。'],
+  ['鳴いた直後の牌', 'hint', '切った牌の近くに、残した形があることがあります。'],
+];
+
+return { LEVELS, readTable, CATALOG };
+})();
+// ---- src/ui/study.js ----
+const m_src_ui_study_js = (() => {
+// 「自分の手」「相手を読む」「牌譜」の欄を作る。計算は ai / replay に任せ、ここは表示だけ。
+const { kindName, countKinds } = m_src_model_tiles_js;
+const { waitsOf, shanten } = m_src_model_shanten_js;
+const { yakuRoutes, winningHands, tileBudget } = m_src_ai_plans_js;
+const { readTable, LEVELS, CATALOG } = m_src_ai_reading_js;
+const { readOpponents, unseenCounts } = m_src_ai_danger_js;
+const { tileSvg, kindSvg } = m_src_ui_tiles_js;
+const { SEAT_LABEL, escapeText } = m_src_ui_table_js;
+
+const num = (x) => Math.round(x).toLocaleString();
+const pct = (x) => (x * 100 < 10 ? (x * 100).toFixed(1) : Math.round(x * 100)) + '%';
+const label = (seat, me) => SEAT_LABEL[(seat - me + 4) % 4];
+const withTiles = (text) => text.replace(/\[\[(\d+)\]\]/g, (_, k) => kindSvg(Number(k), 'tile inl'));
+
+// ---- 自分の手 ----
+function handPanel(view, selected) {
+  const fourteen = view.hand.length % 3 === 2;
+  const cut = fourteen && selected !== null && view.hand.includes(selected) ? selected : null;
+  const hand = cut === null ? view.hand : view.hand.filter((t) => t !== cut);
+  const b = tileBudget(view), w = winningHands(view, hand), routes = yakuRoutes(view, hand);
+  let out = `<p class="when">${cut !== null ? `${tileSvg(cut, 'tile inl')} を切った後の手` : fourteen ? '今の手（牌を選ぶと、切った後の形に変わります）' : '今の手'}</p>`;
+
+  if (w.shanten < 0) out += '<h2>和了形です</h2>';
+  else if (w.waits) out += waitsBlock(w, b, view);
+  else out += `<h2>${w.shanten === 0 ? '切る牌しだいで聴牌' : `聴牌まであと${w.shanten}枚`}</h2>`;
+
+  if (w.forms.length && !w.waits) {
+    const top = w.forms.slice(0, 7);
+    out += `<h3>${w.shanten === 0 ? '聴牌に取ったとき' : '次に進んで和了したとき'}の役と点数</h3><ul class="forms">${top.map((f) => `<li><span class="bar" style="width:${Math.max(3, 100 * f.share / top[0].share)}%"></span><b>${f.name}</b><span>${f.high ? (f.low === f.high ? num(f.low) : `${num(f.low)}〜${num(f.high)}`) + '点' : '和了できない'}</span><small>なりやすさ ${pct(f.share)}　当たり牌 ${f.waits.slice(0, 8).map((x) => kindSvg(x.kind, 'tile inl')).join('')}${f.waits.length > 8 ? 'ほか' : ''}</small></li>`).join('')}</ul><p class="note">点数はロン、裏ドラと一発なし。なりやすさは、必要な牌の残り枚数の比です。</p>`;
+  }
+
+  out += `<h3>役ごとの近さ</h3>${routes.length ? `<ul class="routes">${routes.slice(0, 9).map((r) => `<li><div><b>${r.name}</b><strong>${r.distance ? `あと${r.distance}枚` : '完成'}</strong><span>${r.openPoints ? `約${num(r.points)}点（鳴くと約${num(r.openPoints)}点）` : `約${num(r.points)}点`}</span></div><small>${r.note}。${r.callable ? '鳴ける' : '鳴くと消える'}</small>${needBlock(r)}</li>`).join('')}</ul>` : '<p>近い役がありません。守りも考える場面です。</p>'}<p class="note">「あと何枚」は、その役で和了するまでに必要な牌の数です。点数は手の中のドラを含めたロンの目安で、鳴いていなければリーチ込み。役が重なるともっと高くなります。</p>`;
+
+  out += `<h3>残りの牌</h3><dl class="budget"><div><dt>山（ツモれる牌）</dt><dd>${b.wall}枚</dd></div><div><dt>あなたのツモ</dt><dd>あと約${b.draws}回</dd></div><div><dt>あなたから見えない牌</dt><dd>${b.total}枚</dd></div></dl>
+  <p class="note">見えない牌 ${b.total}枚 ＝ 山 ${b.wall}枚 ＋ 他家の手 ${b.others}枚 ＋ 王牌 ${b.dead}枚。1枚が山にある割合は約${pct(b.inWall)}です。</p>
+  <details><summary>牌ごとの残り枚数</summary><div class="map">${b.unseen.map((n, k) => `<div class="${n ? '' : 'gone'}">${kindSvg(k)}<small>${n}枚</small></div>`).join('')}</div></details>`;
+  return out;
+}
+
+function needBlock(r) {
+  const row = (head, tiles, more = '') => `<div class="need"><em>${head}</em>${tiles}${more}</div>`;
+  const tile = (t) => `<span>${kindSvg(t.kind)}${t.rem}</span>`;
+  if (r.key.length) return row('この役に欠かせない牌（数字は残り枚数）', r.key.map((t) => `<span>${kindSvg(t.kind)}${t.rem}${t.need > 1 ? `（${t.need}枚必要）` : ''}</span>`).join(''));
+  if (!r.tiles.length) return '';
+  return row(`${r.fixed ? '役の形はできています。' : ''}次に欲しい牌 残り${r.remaining}枚`, r.tiles.slice(0, 12).map(tile).join(''), r.tiles.length > 12 ? '<span>ほか</span>' : '');
+}
+
+function waitsBlock(w, b, view) {
+  const total = w.waits.reduce((a, x) => a + x.rem, 0), riichi = view.riichi[view.seat];
+  return `<h2>聴牌　当たり牌 残り${total}枚</h2>${w.furiten ? '<p class="warn">フリテンです。自分で捨てた牌、または見逃した牌が待ちに含まれるため、ロンできません。ツモなら和了できます。</p>' : ''}
+  <ul class="waits">${w.waits.map((x) => {
+    const e = x.ron || x.tsumo;
+    const yaku = e ? e.yaku.map((y) => `${y.name}${e.yakuman ? '' : y.han}`).join('・') : '役なし（ロンできない）';
+    return `<li>${kindSvg(x.kind)}<div><b>${x.ron ? `ロン ${num(x.ron.points)}点` : 'ロン不可'}</b> <b>${x.tsumo ? `ツモ ${num(x.tsumo.points)}点` : 'ツモ不可'}</b><small>${yaku}${riichi || !x.ron ? '' : x.dama ? `　リーチしないと ${num(x.dama.points)}点` : '　リーチしないと役なし'}</small></div><strong>残り${x.rem}枚</strong></li>`;
+  }).join('')}</ul><p class="note">見えていない${total}枚のうち、山にあるのは平均 約${(total * b.inWall).toFixed(1)}枚。残りは他家の手か王牌の中です。点数は裏ドラと一発なし${view.riichi[view.seat] || view.melds[view.seat].some((m) => m.type !== 'ankan') ? '' : '、リーチした場合'}。</p>`;
+}
+
+// ---- 相手を読む ----
+function readingItems(view, me) {
+  const r = readTable(view);
+  const groups = [...r.foes.map((f) => ({ id: String(f.seat), name: label(f.seat, me), foe: f, notes: f.notes })), { id: 'table', name: '場全体', notes: r.table }];
+  return groups;
+}
+
+function readPanel(view, me, pos, { speech, speaking, answer }) {
+  const groups = readingItems(view, me);
+  const g = groups.find((x) => x.id === pos.group) || groups[0], i = Math.min(pos.index, g.notes.length - 1), n = g.notes[i];
+  let out = `<div class="chips">${groups.map((x) => `<button data-read="${x.id}" aria-pressed="${x === g}">${x.name}${x.foe?.riichi ? '<b>リーチ</b>' : ''}</button>`).join('')}</div>`;
+  if (g.foe) out += `<p class="when">聴牌の見込み ${g.foe.riichi ? '確定' : pct(g.foe.tenpai)}　放銃したら約${num(Math.round(g.foe.loss / 100) * 100)}点</p>`;
+  out += `<article class="lesson ${n.level}"><header><span>${LEVELS[n.level]}</span><small>${i + 1} / ${g.notes.length}</small></header><h2>${withTiles(n.title)}</h2>
+  <h4>見えること</h4><p>${withTiles(n.see)}</p><h4>考えられること</h4><p>${withTiles(n.think)}</p><h4>使い方</h4><p>${withTiles(n.use)}</p>
+  <div class="row"><button data-step="-1" ${i === 0 && g === groups[0] ? 'disabled' : ''}>前へ</button>${speech ? `<button data-do="speak">${speaking ? '止める' : '声で聞く'}</button>` : ''}<button class="main" data-step="1" ${i === g.notes.length - 1 && g === groups.at(-1) ? 'disabled' : ''}>次へ</button></div></article>`;
+  if (n.tiles.length) out += '<p class="note">卓の上で、根拠になった牌を橙色の枠で示しています。</p>';
+  if (g.foe) out += answer ? answerBlock(answer, Number(g.id), me) : '<button data-do="answer">答え合わせ：この人の手牌を見る</button>';
+  out += dangerMap(view) + `<details><summary>麻雀で手がかりになる情報の一覧</summary><ul class="catalog">${CATALOG.map(([t, l, d]) => `<li><b>${t}</b><span class="tag ${l}">${LEVELS[l]}</span><p>${d}</p></li>`).join('')}</ul><p class="note">確実＝ルール上まちがいない。有力＝当てにしてよいが例外がある。気配＝外れることも多いが、重なると強くなる。</p></details>`;
+  return out;
+}
+
+function answerBlock(state, seat, me) {
+  const hand = state.hands[seat].slice().sort((a, b) => a - b), c = countKinds(hand), n = state.melds[seat].length;
+  let text;
+  if (hand.length % 3 === 1) {
+    const s = shanten(c, n);
+    text = s === 0 ? `聴牌しています。待ちは ${waitsOf(c, n).map((k) => kindSvg(k, 'tile inl')).join('')}` : `まだ聴牌していません（${s}向聴）。`;
+  } else text = `${shanten(c, n) <= 0 ? '聴牌に取れる手です。' : `まだ${shanten(c, n)}向聴です。`}`;
+  return `<section class="answer"><h3>${label(seat, me)}の実際の手</h3><div class="show">${hand.map((t) => tileSvg(t)).join('')}</div><p>${text}</p></section>`;
+}
+
+function dangerMap(view) {
+  const foes = readOpponents(view, unseenCounts(view));
+  const total = Array.from({ length: 34 }, (_, k) => 1 - foes.reduce((a, o) => a * (1 - o.tenpai * o.rates[k]), 1));
+  return `<details><summary>牌ごとの危険度（3人合わせた放銃率）</summary><div class="map">${total.map((p, k) => `<div style="--d:${Math.min(1, p / 0.15)}" title="${kindName(k)}">${kindSvg(k)}<small>${p < 0.0005 ? '安全' : pct(p)}</small></div>`).join('')}</div></details>`;
+}
+
+// 読み上げ用の文。牌と専門用語を読みに直す
+const READ = [['聴牌', 'テンパイ'], ['和了', 'あがり'], ['向聴', 'シャンテン'], ['放銃', 'ほうじゅう'], ['現物', 'げんぶつ'], ['両面', 'リャンメン'], ['嵌張', 'カンチャン'], ['辺張', 'ペンチャン'], ['双碰', 'シャンポン'], ['単騎', 'たんき'], ['対子', 'トイツ'], ['雀頭', 'じゃんとう'], ['面子', 'メンツ'], ['順子', 'シュンツ'], ['刻子', 'コーツ'], ['断幺九', 'タンヤオ'], ['平和', 'ピンフ'], ['対々和', 'トイトイ'], ['混一色', 'ホンイツ'], ['清一色', 'チンイツ'], ['七対子', 'チートイツ'], ['国士無双', 'こくしむそう'], ['三色同順', 'さんしょく'], ['一気通貫', 'いっつう'], ['役牌', 'やくはい'], ['染め手', 'そめて'], ['巡目', 'じゅんめ'], ['字牌', 'じはい'], ['数牌', 'シューパイ'], ['手出し', 'てだし'], ['筋', 'すじ'], ['翻', 'ハン'], ['萬子', 'マンズ'], ['筒子', 'ピンズ'], ['索子', 'ソーズ'], ['連荘', 'れんちゃん'], ['捨て牌', 'すてはい'], ['牌', 'はい']];
+const HONOR = ['トン', 'ナン', 'シャー', 'ペー', 'ハク', 'ハツ', 'チュン'];
+function spoken(n) {
+  let t = `${n.title}。${n.see}${n.think}${n.use}`.replace(/\[\[(\d+)\]\]/g, (_, k) => (k >= 27 ? HONOR[k - 27] : `${(k % 9) + 1}${['マン', 'ピン', 'ソー'][(k / 9) | 0]}`) + '、').replace(/、(?=[がをにはでともの。、）])/g, '');
+  for (const [a, b] of READ) t = t.replaceAll(a, b);
+  return t;
+}
+
+// ---- 牌譜 ----
+function recordPanel(rp, error, describe) {
+  if (!rp) {
+    return `<h2>牌譜を一手ずつ追う</h2><p>天鳳の牌譜を貼り付けると、その対局を卓の上で再生します。次の一手を予想してから進めたり、途中の局面から自分で打ったりできます。</p>
+    <label for="record-text">牌譜の内容</label><textarea id="record-text" rows="5" placeholder='{"title":…,"log":[…]} または <mjloggm …>'></textarea>${error ? `<p class="warn">${escapeText(error)}</p>` : ''}
+    <div class="row left"><button class="main" data-do="load">この牌譜を開く</button><label class="file">ファイルから開く<input type="file" id="record-file" accept=".json,.mjlog,.xml,.txt,.gz"></label></div>
+    <h3>牌譜が手元にないとき</h3><p>AI同士の1局をその場で作って追えます。プロの対局ではありません。</p><button data-do="sample">AI同士の対局を見る</button>
+    <h3>使える形式</h3><p class="note">天鳳の牌譜エディタ（tenhou.net/6）の JSON と、mjlog 形式（.gz も可）に対応しています。4人打ちのみです。読み込んだ内容は、このページの外へ送りません。</p>`;
+  }
+  const rd = rp.record.rounds[rp.round];
+  return `<h2>${escapeText(rp.record.title)}</h2>
+  <div class="row left"><label for="rp-round">局</label><select id="rp-round">${rp.record.rounds.map((r, i) => `<option value="${i}" ${i === rp.round ? 'selected' : ''}>${escapeText(r.name)}</option>`).join('')}</select>
+  <label for="rp-seat">視点</label><select id="rp-seat">${rp.record.names.map((x, i) => `<option value="${i}" ${i === rp.seat ? 'selected' : ''}>${escapeText(x)}</option>`).join('')}</select></div>
+  <label class="check"><input type="checkbox" data-pref="guess" id="opt-guess" ${rp.guess ? 'checked' : ''}>自分の視点の一手は、進めるまで隠す</label>
+  ${rd.note ? `<p class="warn">${escapeText(rd.note)}</p>` : ''}
+  <div class="row left"><button class="main" data-do="takeover" ${rd.frames[rp.index].state.phase === 'roundEnd' ? 'disabled' : ''}>この局面から自分で打つ</button><button data-do="close">牌譜を閉じる</button></div>
+  <h3>ここまでの手</h3><ol class="log">${rd.frames.slice(0, rp.index).map((f, i) => ({ f, i })).slice(-14).reverse().map(({ f, i }) => `<li><button data-frame="${i}"><b>${describe(f)}</b></button></li>`).join('') || '<li class="sep">開始</li>'}</ol>`;
+}
+
+return { handPanel, readingItems, readPanel, spoken, recordPanel };
+})();
+// ---- src/replay.js ----
+const m_src_replay_js = (() => {
+// 牌譜の再生。天鳳の牌譜（tenhou.net/6 の JSON、mjlog の XML）を読み、同じ局面を model で組み立て直す。
+//   parseRecord(text) → { title, names, rounds: [{ name, frames: [{ state, actions }], note }] }
+// frames[i].actions は、その局面で次に実際に行われた手 { 席: action }。
+const { roundFromWall, applyAction, legalActions, newGame, viewOf, roundName, WALL } = m_src_model_game_js;
+const { kindOf, isRed } = m_src_model_tiles_js;
+
+const RED = { 51: 16, 52: 52, 53: 88 };
+const reason2 = { yao9: '九種九牌', reach4: '四家立直', ron3: '三家和', kan4: '四開槓', kaze4: '四風連打', nm: '流し満貫' };
+
+function parseRecord(input) {
+  let text = String(input).trim();
+  const hash = text.match(/#json=(.+)$/s);
+  if (hash) text = decodeURIComponent(hash[1]);
+  if (text.startsWith('<')) return build(parseMjlog(text));
+  if (text.startsWith('{')) return build(parseJson(JSON.parse(text)));
+  throw new Error('天鳳の牌譜（JSON か mjlog）として読めませんでした。');
+}
+
+function build({ title, names, rounds }) {
+  if (!rounds.length) throw new Error('局の記録が見つかりませんでした。');
+  const out = rounds.map(replayRound).filter(Boolean);
+  if (!out.length) throw new Error('再生できる局がありませんでした。');
+  return { title, names, rounds: out };
+}
+
+// ---- mjlog ----
+function parseMjlog(xml) {
+  const rounds = [];
+  let names = ['東家', '南家', '西家', '北家'], cur = null, reach = -1;
+  for (const [, tag, rest] of xml.matchAll(/<([A-Za-z]+\d*)([^>]*?)\/?>/g)) {
+    const a = Object.fromEntries([...rest.matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+    const nums = (x) => (x ? x.split(',').map(Number) : []);
+    if (tag === 'GO' && Number(a.type) & 0x10) throw new Error('3人打ちの牌譜には対応していません。');
+    if (tag === 'UN' && a.n0 && a.n1) names = [a.n0, a.n1, a.n2, a.n3].map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
+    if (tag === 'INIT') {
+      const seed = nums(a.seed);
+      cur = { kyoku: seed[0], honba: seed[1], sticks: seed[2], scores: nums(a.ten).map((x) => x * 100), dora: [seed[5]], ura: [], hands: [0, 1, 2, 3].map((i) => nums(a['hai' + i])), events: [], delta: null };
+      rounds.push(cur);
+    }
+    if (!cur) continue;
+    const move = tag.match(/^([T-W]|[D-G])(\d+)$/);
+    if (move) {
+      const draw = 'TUVW'.indexOf(move[1]), id = Number(move[2]);
+      if (draw >= 0) cur.events.push({ t: 'draw', seat: draw, tile: id });
+      else {
+        const seat = 'DEFG'.indexOf(move[1]);
+        cur.events.push({ t: 'discard', seat, tile: id, riichi: reach === seat });
+        reach = -1;
+      }
+    }
+    if (tag === 'REACH' && a.step === '1') reach = Number(a.who);
+    if (tag === 'DORA') cur.dora.push(Number(a.hai));
+    if (tag === 'N') cur.events.push(decodeMeld(Number(a.who), Number(a.m)));
+    if (tag === 'AGARI') {
+      cur.events.push({ t: 'win', seat: Number(a.who), from: Number(a.fromWho) });
+      if (a.doraHaiUra) cur.ura = nums(a.doraHaiUra);
+      addDelta(cur, nums(a.sc).filter((_, i) => i % 2).map((x) => x * 100));
+    }
+    if (tag === 'RYUUKYOKU') {
+      cur.events.push({ t: 'end', reason: reason2[a.type] || '荒牌流局' });
+      addDelta(cur, nums(a.sc).filter((_, i) => i % 2).map((x) => x * 100));
+    }
+  }
+  return { title: '天鳳の牌譜', names, rounds };
+}
+function addDelta(r, d) { if (d.length === 4) r.delta = (r.delta || [0, 0, 0, 0]).map((x, i) => x + d[i]); }
+
+function decodeMeld(seat, m) {
+  if (m & 4) {
+    const p = m >> 10, base = ((((p / 3) | 0) / 7 | 0) * 9 + ((p / 3) | 0) % 7) * 4;
+    return { t: 'call', seat, type: 'chi', all: [base + ((m >> 3) & 3), base + 4 + ((m >> 5) & 3), base + 8 + ((m >> 7) & 3)] };
+  }
+  if (m & 0x18) {
+    const base = (((m >> 9) / 3) | 0) * 4, extra = base + ((m >> 5) & 3);
+    if (m & 0x10) return { t: 'kakan', seat, tile: extra };
+    return { t: 'call', seat, type: 'pon', all: [0, 1, 2, 3].map((i) => base + i).filter((x) => x !== extra) };
+  }
+  if (m & 0x20) throw new Error('3人打ちの牌譜には対応していません。');
+  const base = (m >> 10) * 4;
+  if (!(m & 3)) return { t: 'ankan', seat, kind: base / 4 };
+  return { t: 'call', seat, type: 'minkan', all: [0, 1, 2, 3].map((i) => base + i) };
+}
+
+// ---- tenhou.net/6 JSON ----
+function parseJson(j) {
+  if (!Array.isArray(j.log)) throw new Error('牌譜の log がありません。');
+  if ((j.name || []).filter(Boolean).length === 3) throw new Error('3人打ちの牌譜には対応していません。');
+  return {
+    title: [].concat(j.title || []).filter(Boolean).join(' ') || '天鳳の牌譜',
+    names: [0, 1, 2, 3].map((i) => j.name?.[i] || ['東家', '南家', '西家', '北家'][i]),
+    rounds: j.log.map(jsonRound),
+  };
+}
+
+function jsonRound(r) {
+  const used = new Set();
+  // 牌番号（11-47, 51-53）に、まだ使っていない実物の牌を割り当てる
+  const alloc = (num) => {
+    if (RED[num] !== undefined && !used.has(RED[num])) { used.add(RED[num]); return RED[num]; }
+    const n = RED[num] !== undefined ? (num - 50) * 10 + 5 : num;
+    const base = (((n / 10) | 0) - 1) * 36 + ((n % 10) - 1) * 4;
+    const id = [0, 1, 2, 3].map((i) => base + i).sort((a, b) => isRed(a) - isRed(b)).find((x) => !used.has(x));
+    if (id === undefined || !(base >= 0)) throw new Error(`牌の枚数が合いません（${num}）。`);
+    used.add(id);
+    return id;
+  };
+  const numOf = (id) => { const k = kindOf(id); return isRed(id) ? 51 + ((k / 9) | 0) : (((k / 9) | 0) + 1) * 10 + (k % 9) + 1; };
+  const [kyoku, honba, sticks] = r[0];
+  const dora = r[2].map(alloc);
+  const held = [0, 1, 2, 3].map((i) => r[4 + i * 3].map(alloc));
+  const hands = held.map((h) => h.slice());
+  const take = (i) => r[5 + i * 3], cut = (i) => r[6 + i * 3];
+  const pt = [0, 0, 0, 0], pc = [0, 0, 0, 0], events = [];
+  const give = (seat, num, avoid) => {
+    const h = held[seat], same = h.filter((x) => numOf(x) === num);
+    const id = same.find((x) => x !== avoid) ?? same[0];
+    if (id === undefined) throw new Error(`手牌にない牌が出ています（${num}）。`);
+    h.splice(h.indexOf(id), 1);
+    return id;
+  };
+  const split = (s) => {
+    const at = s.search(/[a-z]/), digits = s.replace(/[a-z]/, '').match(/\d\d/g).map(Number);
+    return { letter: s[at], at, digits, main: digits[at / 2] };
+  };
+
+  let turn = kyoku % 4, lastDiscard = null;
+  for (;;) {
+    const t = take(turn)[pt[turn]++];
+    if (t === undefined) break;
+    let drawn = null;
+    if (typeof t === 'number') {
+      drawn = alloc(t);
+      held[turn].push(drawn);
+      events.push({ t: 'draw', seat: turn, tile: drawn });
+    } else {
+      const { letter, at, digits } = split(t);
+      const mine = digits.filter((_, i) => i !== at / 2).map((n) => give(turn, n));
+      events.push({ t: 'call', seat: turn, type: { c: 'chi', p: 'pon', m: 'minkan' }[letter], all: [...mine, lastDiscard.id] });
+      if (letter === 'm') { if (cut(turn)[pc[turn]] === 0) pc[turn]++; continue; }
+    }
+    const d = cut(turn)[pc[turn]++];
+    if (d === undefined) break;
+    if (typeof d === 'string' && /[ak]/.test(d)) {
+      const { letter, digits, main } = split(d);
+      if (letter === 'a') { digits.forEach((n) => give(turn, n)); events.push({ t: 'ankan', seat: turn, kind: kindOf(alloc2kind(digits[0])) }); } else events.push({ t: 'kakan', seat: turn, tile: give(turn, main) });
+      continue;
+    }
+    const riichi = typeof d === 'string' && d[0] === 'r', num = Number(String(d).replace('r', ''));
+    let id;
+    if (num === 60) { id = drawn; held[turn].splice(held[turn].indexOf(id), 1); } else id = give(turn, num, drawn);
+    events.push({ t: 'discard', seat: turn, tile: id, riichi });
+    lastDiscard = { id, num: numOf(id) };
+    const from = turn;
+    const caller = [1, 2, 3].map((x) => (from + x) % 4).filter((q) => {
+      const s = take(q)[pt[q]];
+      if (typeof s !== 'string') return false;
+      const x = split(s), rel = x.at === 0 ? 3 : x.at === 2 ? 2 : 1;
+      return (q + rel) % 4 === from && x.main === lastDiscard.num;
+    }).sort((a, b) => /c/.test(take(a)[pt[a]]) - /c/.test(take(b)[pt[b]]))[0];
+    turn = caller ?? (from + 1) % 4;
+  }
+  const res = r[16] || [], ura = [];
+  let delta = null;
+  if (res[0] === '和了') {
+    for (let i = 1; i < res.length; i += 2) {
+      delta = (delta || [0, 0, 0, 0]).map((x, k) => x + (res[i][k] || 0));
+      events.push({ t: 'win', seat: res[i + 1][0], from: res[i + 1][1] });
+    }
+    for (const n of r[3] || []) ura.push(alloc(n));
+  } else {
+    events.push({ t: 'end', reason: res[0] === '流局' || !res[0] ? '荒牌流局' : res[0] });
+    delta = res[1]?.length === 4 ? res[1] : null;
+  }
+  return { kyoku, honba, sticks, scores: r[1], dora, ura, hands, events, delta };
+}
+const alloc2kind = (num) => (num > 50 ? RED[num] : (((num / 10) | 0) - 1) * 36 + ((num % 10) - 1) * 4);
+
+// ---- 共通: 記録どおりの山を積み、同じ手を model に打たせる ----
+function replayRound(r) {
+  const wall = new Array(136).fill(null);
+  r.hands.forEach((h, p) => h.forEach((t, i) => { wall[p * 13 + i] = t; }));
+  let live = WALL.draw, rin = WALL.rinshan, kan = false;
+  for (const e of r.events) {
+    if (e.t === 'draw') { wall[kan ? rin++ : live++] = e.tile; kan = false; }
+    if (e.t === 'ankan' || e.t === 'kakan' || (e.t === 'call' && e.type === 'minkan')) kan = true;
+  }
+  r.dora.forEach((t, i) => { wall[WALL.dora + i * 2] = t; });
+  r.ura.forEach((t, i) => { wall[WALL.ura + i * 2] = t; });
+  const used = new Set(wall.filter((x) => x !== null));
+  const rest = Array.from({ length: 136 }, (_, i) => i).filter((x) => !used.has(x));
+  for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+  for (let i = 0; i < 136; i++) if (wall[i] === null) wall[i] = rest.pop();
+
+  let s = roundFromWall({ wall, kyoku: r.kyoku, honba: r.honba, sticks: r.sticks, scores: r.scores });
+  const frames = [], ev = r.events;
+  let i = 0, note = '';
+  try {
+    while (i < ev.length && s.phase !== 'roundEnd') {
+      const e = ev[i];
+      if (s.phase === 'call') {
+        const replies = {};
+        while (i < ev.length && (ev[i].t === 'win' || ev[i].t === 'call') && legalActions(s)[ev[i].seat]) {
+          const x = ev[i++];
+          replies[x.seat] = x.t === 'win' ? { type: 'ron' } : legalActions(s)[x.seat].find((a) => a.type === x.type && a.tiles.every((t) => x.all.includes(t)));
+          if (!replies[x.seat]) throw new Error('鳴きを再現できません');
+        }
+        if (Object.keys(replies).length) frames.push({ state: s, actions: replies });
+        for (const p of Object.keys(s.pending.options)) s = applyAction(s, Number(p), replies[p] || { type: 'pass' });
+        continue;
+      }
+      if (e.t === 'draw') {
+        if (s.turn !== e.seat || s.drawn !== e.tile) throw new Error('ツモの順番が合いません');
+        i++;
+        continue;
+      }
+      let a = null;
+      if (e.t === 'discard') a = { type: 'discard', tile: e.tile, ...(e.riichi ? { riichi: true } : {}) };
+      if (e.t === 'ankan') a = { type: 'ankan', kind: e.kind };
+      if (e.t === 'kakan') a = { type: 'kakan', tile: e.tile };
+      if (e.t === 'win') a = { type: 'tsumo' };
+      if (e.t === 'end') { if (/九種/.test(e.reason)) a = { type: 'kyuushu' }; else break; }
+      if (!a) throw new Error('記録の順番が合いません');
+      frames.push({ state: s, actions: { [e.seat ?? s.turn]: a } });
+      s = applyAction(s, e.seat ?? s.turn, a);
+      i++;
+    }
+  } catch (err) {
+    note = `この局は途中までの再生です（${err.message}）`;
+  }
+  if (s.phase !== 'roundEnd' && !note) { // 三家和など、こちらのルールにない終わり方
+    const delta = r.delta || [0, 0, 0, 0];
+    s = { ...s, phase: 'roundEnd', result: { type: 'draw', reason: ev.at(-1)?.reason || '流局', abort: true, tenpai: [], delta, before: s.scores }, scores: s.scores.map((x, k) => x + delta[k]) };
+  } else if (s.phase === 'roundEnd' && r.delta && r.delta.some((d, k) => d !== s.result.delta[k])) {
+    note = '点数の計算が牌譜と一致しないため、牌譜の点数を表示しています。';
+    s = { ...s, scores: s.scores.map((x, k) => x - s.result.delta[k] + r.delta[k]), result: { ...s.result, delta: r.delta } };
+  }
+  frames.push({ state: s, actions: {} });
+  return { name: `${roundName(s)} ${r.honba}本場`, frames, note };
+}
+
+// 打ち手どうしの対局を1局ぶん記録する（牌譜が手元にないとき用の見本）
+function recordRound(players, { seed } = {}) {
+  let s = newGame(seed === undefined ? {} : { seed });
+  const frames = [];
+  while (s.phase !== 'roundEnd') {
+    const legal = legalActions(s), actions = {};
+    for (const p of Object.keys(legal).map(Number)) actions[p] = players[p].choose(viewOf(s, p));
+    const calls = Object.fromEntries(Object.entries(actions).filter(([, a]) => a.type !== 'pass'));
+    if (s.phase === 'discard' || Object.keys(calls).length) frames.push({ state: s, actions: s.phase === 'call' ? calls : actions });
+    for (const p of Object.keys(actions)) s = applyAction(s, Number(p), actions[p]);
+  }
+  frames.push({ state: s, actions: {} });
+  return { title: 'AI同士の対局（見本）', names: ['AI 1', 'AI 2', 'AI 3', 'AI 4'], rounds: [{ name: `${roundName(s)} 0本場`, frames, note: '' }] };
+}
+
+return { parseRecord, recordRound };
 })();
 // ---- src/ui/app.js ----
 const m_src_ui_app_js = (() => {
@@ -1755,10 +2655,13 @@ const m_src_ui_app_js = (() => {
 const { Session } = m_src_session_js;
 const { kindOf, kindName, tileName, isRed, countKinds } = m_src_model_tiles_js;
 const { limitName } = m_src_model_score_js;
-const { ranking, roundName, isFuriten } = m_src_model_game_js;
+const { ranking, roundName, isFuriten, viewOf, legalActions } = m_src_model_game_js;
 const { shanten } = m_src_model_shanten_js;
 const { tileSymbols, tileSvg, kindSvg } = m_src_ui_tiles_js;
-const { renderTable, SEAT_LABEL, indicatorsOf } = m_src_ui_table_js;
+const { renderTable, SEAT_LABEL, indicatorsOf, escapeText } = m_src_ui_table_js;
+const { handPanel, readPanel, readingItems, recordPanel, spoken } = m_src_ui_study_js;
+const { parseRecord, recordRound } = m_src_replay_js;
+const { createStrongPlayer } = m_src_ai_players_js;
 
 const KEY = 'game006-mahjong';
 const $ = (id) => document.getElementById(id);
@@ -1768,14 +2671,26 @@ const store = {
 };
 
 const session = new Session({ length: 4 });
-const prefs = { always: false, open: false, reshuffle: false, fast: false, nocall: false, ...store.get(KEY + '-prefs') };
-const ui = { selected: null, revealed: null, tab: 'think', overlay: true, timer: 0, confirmNew: false };
+const prefs = { always: false, open: false, reshuffle: false, fast: false, nocall: false, guess: true, ...store.get(KEY + '-prefs') };
+const ui = { selected: null, revealed: null, tab: 'hand', overlay: true, timer: 0, confirmNew: false,
+  read: { group: '', index: 0 }, answerFor: null, speaking: false, replay: null, recordError: '', recordText: '' };
+
+// いま卓に出ている局面。対局中は session、牌譜の再生中は記録の1コマ
+const frame = () => ui.replay && ui.replay.record.rounds[ui.replay.round].frames[ui.replay.index];
+const now = () => (ui.replay ? frame().state : session.state);
+const seatNow = () => (ui.replay ? ui.replay.seat : session.human);
+function legalNow() {
+  if (!ui.replay) return session.legal();
+  const s = now(), seat = seatNow();
+  return ['discard', 'call'].includes(s.phase) ? legalActions(s)[seat] || [] : [];
+}
+const ready = () => (ui.replay ? legalNow().length > 0 : session.waiting());
 
 const pct = (x) => (x * 100 < 10 ? (x * 100).toFixed(1) : Math.round(x * 100)) + '%';
 const num = (x) => Math.round(x).toLocaleString();
 const shantenText = (s) => (s < 0 ? '和了' : s === 0 ? '聴牌' : `${s}向聴`);
 const turnOf = (state) => state.rivers[session.human].length + 1;
-const rel = (seat) => SEAT_LABEL[(seat - session.human + 4) % 4];
+const rel = (seat) => SEAT_LABEL[(seat - seatNow() + 4) % 4];
 
 function actionText(a, state) {
   switch (a.type) {
@@ -1798,7 +2713,9 @@ const skips = (s) => prefs.nocall && s.phase === 'call' && !session.legal().some
 
 function run() {
   clearTimeout(ui.timer);
+  hush();
   render();
+  if (ui.replay) return;
   const s = session.state;
   if (s.phase === 'gameEnd') return save();
   if (session.waiting()) {
@@ -1817,6 +2734,7 @@ function run() {
 }
 
 function act(action) {
+  if (ui.replay) return;
   ui.selected = null; ui.revealed = null; ui.overlay = true; ui.confirmNew = false;
   session.act(action);
   run();
@@ -1828,25 +2746,109 @@ function jumped(ok) {
   run();
 }
 
+// ---- 牌譜 ----
+function openRecord(record) {
+  Object.assign(ui, { replay: { record, round: 0, index: 0, seat: 0 }, recordError: '', selected: null, revealed: null, overlay: true, tab: 'record' });
+  ui.replay.seat = record.rounds[0].frames[0].state.turn;
+  run();
+}
+function loadRecord(text) {
+  try { openRecord(parseRecord(text)); } catch (e) {
+    ui.recordError = e instanceof SyntaxError ? '牌譜の途中が切れているか、形式が違うようです。全体を貼り付けてください。' : e.message;
+    ui.recordText = text;
+    render();
+  }
+}
+async function loadFile(file) {
+  try {
+    const head = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+    const gz = head[0] === 0x1f && head[1] === 0x8b;
+    loadRecord(gz ? await new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).text() : await file.text());
+  } catch { ui.recordError = 'ファイルを開けませんでした。'; render(); }
+}
+function goFrame(round, index) {
+  const rp = ui.replay, rounds = rp.record.rounds;
+  if (index < 0) { if (round === 0) return; round--; index = rounds[round].frames.length - 1; }
+  if (index >= rounds[round].frames.length) { if (round === rounds.length - 1) return; round++; index = 0; }
+  Object.assign(rp, { round, index });
+  Object.assign(ui, { selected: null, revealed: null, overlay: true });
+  run();
+}
+// 視点の人が次に判断する場面まで進める
+function nextOwn() {
+  const rp = ui.replay, fs = rp.record.rounds[rp.round].frames;
+  let i = rp.index + 1;
+  while (i < fs.length - 1 && !fs[i].actions[rp.seat]) i++;
+  goFrame(rp.round, i);
+}
+function describe(f) {
+  return Object.entries(f.actions).map(([p, a]) => `${escapeText(ui.replay.record.names[p])}　${actionText(a, f.state)}${a.type === 'discard' && a.tile === f.state.drawn ? '（ツモ切り）' : ''}`).join(' / ');
+}
+const hidden = () => ui.replay && prefs.guess && frame().actions[ui.replay.seat] && ui.revealed !== now();
+
+// ---- 読み上げ ----
+const voice = globalThis.speechSynthesis;
+function hush() { if (ui.speaking) { ui.speaking = false; voice.cancel(); } }
+function currentNote() {
+  const groups = readingItems(viewOf(now(), seatNow()), seatNow()), g = groups.find((x) => x.id === ui.read.group) || groups[0];
+  return { groups, g, note: g.notes[Math.min(ui.read.index, g.notes.length - 1)] };
+}
+function speak() {
+  if (ui.speaking) { hush(); return render(); }
+  const u = new SpeechSynthesisUtterance(spoken(currentNote().note));
+  u.lang = 'ja-JP'; u.rate = 0.9;
+  const ja = voice.getVoices().find((v) => v.lang.startsWith('ja'));
+  if (ja) u.voice = ja;
+  u.onend = u.onerror = () => { if (ui.speaking === u) { ui.speaking = false; render(); } };
+  voice.cancel();
+  ui.speaking = u;
+  voice.speak(u);
+  render();
+}
+function stepNote(d) {
+  const { groups, g } = currentNote();
+  let gi = groups.indexOf(g), i = Math.min(ui.read.index, g.notes.length - 1) + d;
+  if (i < 0 && gi > 0) { gi--; i = groups[gi].notes.length - 1; } else if (i >= g.notes.length && gi < groups.length - 1) { gi++; i = 0; }
+  const talking = !!ui.speaking;
+  hush();
+  ui.read = { group: groups[gi].id, index: Math.max(0, i) };
+  if (talking) speak(); else render();
+}
+
 // ---- 描画 ----
 function render() {
-  const s = session.state, me = session.human;
-  const myTurn = session.waiting() && ['discard', 'call'].includes(s.phase) && session.legal().length > 1 && !skips(s);
+  const s = now(), me = seatNow();
+  const myTurn = ready() && ['discard', 'call'].includes(s.phase) && legalNow().length > 1 && (!!ui.replay || !skips(s));
   const showing = myTurn && (prefs.always || ui.revealed === s);
-  const analysis = showing ? session.analyze() : null;
+  const analysis = showing ? session.analyze(s, me) : null;
   if (!s.hands[me].includes(ui.selected)) ui.selected = null;
   const mark = ui.selected === null ? null : kindOf(ui.selected);
 
-  $('table').innerHTML = renderTable(s, { human: me, open: prefs.open || s.phase === 'gameEnd', mark });
+  const playing = ['discard', 'call'].includes(s.phase);
+  const focus = new Set(ui.tab === 'read' && playing ? currentNote().note.tiles : []);
+  $('table').innerHTML = renderTable(s, { human: me, open: prefs.open || s.phase === 'gameEnd', mark, focus, names: ui.replay?.record.names });
   $('dora').innerHTML = '<span>ドラ表示</span>' + indicatorsOf(s).map((t) => tileSvg(t)).join('');
   renderHand(s, myTurn, analysis);
   renderActions(s, myTurn);
   renderOverlay(s);
-  $('undo').disabled = !session.canUndo();
+  $('undo').disabled = !!ui.replay || !session.canUndo();
   for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-selected', b.dataset.tab === ui.tab);
-  $('panel').innerHTML = ui.tab === 'think' ? thinkPanel(s, myTurn, analysis) : ui.tab === 'danger' ? dangerPanel(myTurn, analysis) : historyPanel();
+  const typed = $('record-text')?.value;
+  if (typed !== undefined) ui.recordText = typed;
+  $('panel').innerHTML = panel(s, me, myTurn, analysis, playing);
+  if ($('record-text')) $('record-text').value = ui.recordText;
   for (const k of ['open', 'fast', 'nocall']) $('opt-' + k).checked = prefs[k];
   $('new').textContent = ui.confirmNew ? '本当に始める' : '新しい対局';
+}
+
+function panel(s, me, myTurn, analysis, playing) {
+  if (ui.tab === 'think') return thinkPanel(s, myTurn, analysis);
+  if (ui.tab === 'log') return historyPanel();
+  if (ui.tab === 'record') return recordPanel(ui.replay && { ...ui.replay, guess: prefs.guess }, ui.recordError, describe);
+  if (!playing) return '<p class="lead">この局は終わりました。次の局が始まると表示します。</p>';
+  const view = viewOf(s, me);
+  if (ui.tab === 'hand') return handPanel(view, ui.selected);
+  return readPanel(view, me, ui.read, { speech: !!voice, speaking: !!ui.speaking, answer: ui.answerFor === s ? s : null });
 }
 
 function rowFor(analysis, tile, riichi) {
@@ -1854,7 +2856,7 @@ function rowFor(analysis, tile, riichi) {
 }
 
 function renderHand(s, myTurn, analysis) {
-  const me = session.human, legal = myTurn && s.phase === 'discard' ? session.legal() : [];
+  const me = seatNow(), legal = myTurn && s.phase === 'discard' ? legalNow() : [];
   const can = new Set(legal.filter((a) => a.type === 'discard').map((a) => a.tile));
   const best = analysis?.rows[0];
   const hand = s.hands[me].slice().sort((a, b) => a - b);
@@ -1869,6 +2871,7 @@ function renderHand(s, myTurn, analysis) {
 
 function renderActions(s, myTurn) {
   const out = [];
+  if (ui.replay) return renderReplayBar(s);
   const legal = session.waiting() ? session.legal() : [];
   let hint = '';
   if (s.phase === 'gameEnd' || s.phase === 'roundEnd') {
@@ -1890,17 +2893,30 @@ function renderActions(s, myTurn) {
     }
   } else hint = s.riichi[session.human] ? 'リーチ中' : `${rel(s.turn)}が考えています`;
   $('actions').innerHTML = (hint ? `<span>${hint}</span>` : '') + out.join('');
-  const c = countKinds(s.hands[session.human]);
-  const size = s.hands[session.human].length % 3;
-  const sh = size ? shanten(c, s.melds[session.human].length) : 0;
-  $('status').textContent = ['discard', 'call'].includes(s.phase) ? shantenText(sh) + (size === 1 && sh === 0 && isFuriten(s, session.human) ? '（フリテン）' : '') : '';
+  renderStatus(s);
+}
+
+function renderReplayBar(s) {
+  const rp = ui.replay, f = frame(), own = f.actions[rp.seat], fs = rp.record.rounds[rp.round].frames;
+  const text = s.phase === 'roundEnd' ? '局の終わり' : hidden() ? `${escapeText(rp.record.names[rp.seat])}の番。あなたならどうする？` : `次の手: ${describe(f)}`;
+  $('actions').innerHTML = `<span class="full">${text}</span><button data-do="prev" ${rp.round === 0 && rp.index === 0 ? 'disabled' : ''}>戻る</button><button class="main" data-do="${own && hidden() ? 'peek' : 'forward'}" ${rp.index === fs.length - 1 && rp.round === rp.record.rounds.length - 1 ? 'disabled' : ''}>${own && hidden() ? '実際の一手を見る' : '次の手へ'}</button><button data-do="own" ${s.phase === 'roundEnd' ? 'disabled' : ''}>次の自分の番</button>`;
+  renderStatus(s);
+}
+
+function renderStatus(s) {
+  const me = seatNow(), c = countKinds(s.hands[me]);
+  const size = s.hands[me].length % 3;
+  const sh = size ? shanten(c, s.melds[me].length) : 0;
+  $('status').textContent = ['discard', 'call'].includes(s.phase) ? `山 残り${Math.max(0, viewOf(s, me).remaining)}枚　${shantenText(sh)}` + (size === 1 && sh === 0 && isFuriten(s, me) ? '（フリテン）' : '') : '';
 }
 
 function thinkPanel(s, myTurn, analysis) {
   const always = `<label class="check"><input type="checkbox" id="opt-always" data-pref="always" ${prefs.always ? 'checked' : ''}>毎回すぐに分析を出す</label>`;
   if (!myTurn) return `<p class="lead">あなたの番になると、ここで候補を比べられます。</p>${always}`;
-  if (!analysis) return `<p class="lead">まず自分で一手を決めてから、答え合わせができます。</p><button class="main" data-do="reveal">この局面を分析する</button>${always}`;
+  if (!analysis) return `<p class="lead">まず自分で一手を決めてから、答え合わせができます。</p><button class="main" data-do="reveal">${ui.replay ? '分析と実際の一手を見る' : 'この局面を分析する'}</button>${always}`;
   const { rows } = analysis, best = rows[0];
+  const actual = ui.replay && !hidden() ? frame().actions[ui.replay.seat] : null;
+  const isActual = (r) => actual && (actual.type === 'discard' ? r.action.type === 'discard' && r.kind === kindOf(actual.tile) && isRed(r.tile) === isRed(actual.tile) && !!r.riichi === !!actual.riichi : r.action.type === actual.type && (r.action.tiles || []).join() === (actual.tiles || []).join());
   const sel = ui.selected !== null ? rowFor(analysis, ui.selected) : null;
   const focus = sel || rows.find((r) => r.shanten !== undefined) || best;
   const base = best.ev > 1e5 ? rows.find((r) => r.ev < 1e5)?.ev ?? 0 : best.ev;
@@ -1912,7 +2928,7 @@ function thinkPanel(s, myTurn, analysis) {
         : `<b>${{ pass: '見送り', tsumo: 'ツモ', ron: 'ロン', kyuushu: '九種', ankan: '暗槓', kakan: '加槓', minkan: '大明槓' }[a.type]}</b>`;
     const w = win ? 100 : Math.max(2, 100 * (r.ev - low) / span);
     const pickable = a.type === 'discard' ? `data-pick="${a.tile}"` : '';
-    return `<tr ${pickable} class="${r === focus ? 'focus' : ''}"><th scope="row">${name}</th><td>${r.shanten === undefined ? '' : shantenText(r.shanten)}</td><td>${r.ukeireCount ?? ''}</td><td>${r.win === undefined ? '' : pct(r.win)}</td><td>${r.value ? num(r.value) : ''}</td><td>${r.dealIn === undefined ? '' : pct(r.dealIn)}</td><td class="ev"><i style="width:${w}%"></i><span>${win ? '和了' : r === rows[0] || r.ev === base ? num(r.ev) : '−' + num(base - r.ev)}</span></td></tr>`;
+    return `<tr ${pickable} class="${r === focus ? 'focus' : ''}"><th scope="row">${name}${isActual(r) ? '<b class="real">実際</b>' : ''}</th><td>${r.shanten === undefined ? '' : shantenText(r.shanten)}</td><td>${r.ukeireCount ?? ''}</td><td>${r.win === undefined ? '' : pct(r.win)}</td><td>${r.value ? num(r.value) : ''}</td><td>${r.dealIn === undefined ? '' : pct(r.dealIn)}</td><td class="ev"><i style="width:${w}%"></i><span>${win ? '和了' : r === rows[0] || r.ev === base ? num(r.ev) : '−' + num(base - r.ev)}</span></td></tr>`;
   }).join('');
   return `<div class="scroll"><table><thead><tr><th>候補</th><th>形</th><th>受入</th><th>和了</th><th>打点</th><th>放銃</th><th>評価</th></tr></thead><tbody>${body}</tbody></table></div>${detail(focus)}${always}
   <p class="note">評価は「和了で得る点」から「放銃で失う点」を引いた見込みで、2位以下は1位との差です。他家の手牌と山は見ずに計算しています。モデルによる推定値で、正解を保証するものではありません。</p>`;
@@ -1928,14 +2944,6 @@ function detail(r) {
   else if (r.ukeire?.length) out.push(`<div class="kinds"><em>進む牌 ${r.ukeire.filter((u) => u.rem).length}種${r.ukeireCount}枚</em>${r.ukeire.filter((u) => u.rem).map((u) => `<span>${kindSvg(u.kind)}${u.rem}</span>`).join('')}</div>`);
   if (r.dealInBy) out.push(`<ul class="risk">${r.dealInBy.map((x) => `<li>${rel(x.seat)}<b>${pct(x.p)}</b><small>${x.reason}</small></li>`).join('')}</ul>`);
   return `<section class="detail">${out.join('')}</section>`;
-}
-
-function dangerPanel(myTurn, analysis) {
-  if (!myTurn) return '<p class="lead">あなたの番になると、相手の読みを表示します。</p>';
-  if (!analysis) return '<p class="lead">相手が聴牌していそうか、どの牌が危ないかを見積もります。</p><button class="main" data-do="reveal">この局面を分析する</button>';
-  const total = Array.from({ length: 34 }, (_, k) => 1 - analysis.opponents.reduce((a, o) => a * (1 - o.tenpai * o.rates[k]), 1));
-  return `<ul class="foes">${analysis.opponents.map((o) => `<li><b>${rel(o.seat)}${o.dealer ? '（親）' : ''}</b><span>聴牌 <strong>${o.riichi ? 'リーチ' : pct(o.tenpai)}</strong></span><span>放銃時 <strong>約${num(Math.round(o.loss / 100) * 100)}点</strong></span>${o.flush >= 0 ? `<span>${['萬子', '筒子', '索子'][o.flush]}の染め手気配</span>` : ''}</li>`).join('')}</ul>
-  <h3>3人合わせた放銃率</h3><div class="map">${total.map((p, k) => `<div style="--d:${Math.min(1, p / 0.15)}" title="${kindName(k)}">${kindSvg(k)}<small>${p < 0.0005 ? '安全' : pct(p)}</small></div>`).join('')}</div>`;
 }
 
 function historyPanel() {
@@ -1976,7 +2984,7 @@ function renderOverlay(s) {
   const on = ui.overlay && (s.phase === 'roundEnd' || s.phase === 'gameEnd');
   el.hidden = !on;
   if (!on) { el.innerHTML = ''; return; }
-  const me = session.human;
+  const me = seatNow(), who = (p) => (ui.replay ? escapeText(ui.replay.record.names[p]) : rel(p));
   if (s.phase === 'gameEnd') {
     el.innerHTML = `<div><h2>対局終了</h2><ol class="final">${s.final.map((p) => `<li class="${p === me ? 'me' : ''}"><b>${rel(p)}</b><span>${num(s.scores[p])}</span></li>`).join('')}</ol><div class="row"><button data-do="review">振り返る</button><button class="main" data-do="new">新しい対局</button></div></div>`;
     return;
@@ -1988,51 +2996,74 @@ function renderOverlay(s) {
       const hand = s.hands[w.seat].slice();
       if (w.from === null) hand.splice(hand.indexOf(w.tile), 1);
       const limit = limitName(w.han, w.fu, w.yakuman);
-      body += `<h2>${rel(w.seat)}の${w.from === null ? 'ツモ' : 'ロン'}和了</h2>${w.from === null ? '' : `<p>${rel(w.from)}が放銃</p>`}
+      body += `<h2>${who(w.seat)}の${w.from === null ? 'ツモ' : 'ロン'}和了</h2>${w.from === null ? '' : `<p>${who(w.from)}が放銃</p>`}
       <div class="show">${hand.map((t) => tileSvg(t)).join('')}<i></i>${tileSvg(w.tile)}${s.melds[w.seat].map((m) => '<i></i>' + m.tiles.map((t) => tileSvg(t)).join('')).join('')}</div>
       <p class="yaku">${w.yaku.map((y) => `<span>${y.name}${w.yakuman ? '' : ` ${y.han}`}</span>`).join('')}</p>
       <p class="pts">${w.yakuman ? '' : `${w.han}翻${w.fu}符 `}${limit} <strong>${num(w.points)}点</strong></p>`;
     }
     if (r.ura.length) body += `<p class="ura">裏ドラ表示 ${r.ura.map((t) => tileSvg(t)).join('')}</p>`;
-  } else body = `<h2>${r.reason}</h2>${r.abort ? '' : `<p>聴牌: ${r.tenpai.map(rel).join('・') || 'なし'}</p>`}`;
-  body += `<ul class="delta">${ranking(s).map((p) => `<li class="${p === me ? 'me' : ''}"><b>${rel(p)}</b><span>${num(s.scores[p])}</span><em class="${r.delta[p] < 0 ? 'neg' : ''}">${r.delta[p] ? (r.delta[p] > 0 ? '+' : '−') + num(Math.abs(r.delta[p])) : ''}</em></li>`).join('')}</ul>`;
-  el.innerHTML = `<div>${body}<div class="row"><button data-do="review">この局を振り返る</button><button class="main" data-do="next">次へ</button></div></div>`;
+  } else body = `<h2>${r.reason}</h2>${r.abort ? '' : `<p>聴牌: ${r.tenpai.map(who).join('・') || 'なし'}</p>`}`;
+  body += `<ul class="delta">${ranking(s).map((p) => `<li class="${p === me ? 'me' : ''}"><b>${who(p)}</b><span>${num(s.scores[p])}</span><em class="${r.delta[p] < 0 ? 'neg' : ''}">${r.delta[p] ? (r.delta[p] > 0 ? '+' : '−') + num(Math.abs(r.delta[p])) : ''}</em></li>`).join('')}</ul>`;
+  el.innerHTML = `<div>${body}<div class="row">${ui.replay ? '<button data-do="hide">卓を見る</button><button class="main" data-do="forward">次の局へ</button>' : '<button data-do="review">この局を振り返る</button><button class="main" data-do="next">次へ</button>'}</div></div>`;
 }
 
 // ---- 操作 ----
 function pickTile(t) {
-  if (!session.waiting() || session.state.phase !== 'discard') return;
-  const i = session.legal().find((a) => a.type === 'discard' && a.tile === t && !a.riichi);
+  if (!ready() || now().phase !== 'discard') return;
+  const i = legalNow().find((a) => a.type === 'discard' && a.tile === t && !a.riichi);
   if (!i) return;
-  if (ui.selected === t) return act(i); // 同じ牌をもう一度押すと打牌
+  if (ui.selected === t && !ui.replay) return act(i); // 同じ牌をもう一度押すと打牌
   ui.selected = t;
   render();
 }
 
 document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-tile],[data-act],[data-do],[data-tab],[data-go],[data-line],[data-pick]');
+  const el = e.target.closest('[data-tile],[data-act],[data-do],[data-tab],[data-go],[data-line],[data-pick],[data-read],[data-step],[data-frame]');
   if (!el || el.disabled) return;
   const d = el.dataset;
   if (d.tile) return pickTile(Number(d.tile));
   if (d.act) { const a = session.waiting() && session.legal()[Number(d.act)]; if (a) act(a); return; }
-  if (d.tab) { ui.tab = d.tab; return render(); }
+  if (d.tab) { hush(); ui.tab = d.tab; return render(); }
+  if (d.read) { hush(); ui.read = { group: d.read, index: 0 }; return render(); }
+  if (d.step) return stepNote(Number(d.step));
+  if (d.frame) return goFrame(ui.replay.round, Number(d.frame));
   if (d.pick) { ui.selected = Number(d.pick); return render(); }
+  if ((d.go || d.line) && ui.replay) ui.replay = null;
   if (d.go) return jumped(session.goTo(Number(d.go), prefs));
   if (d.line) return jumped(session.switchTo(Number(d.line)));
   switch (d.do) {
     case 'undo': return jumped(session.undo(prefs));
-    case 'reveal': ui.revealed = session.state; return render();
+    case 'reveal': case 'peek': ui.revealed = now(); return render();
+    case 'hide': ui.overlay = false; return render();
+    case 'speak': return speak();
+    case 'answer': ui.answerFor = now(); return render();
+    case 'load': return loadRecord($('record-text').value);
+    case 'sample': return openRecord(recordRound([0, 1, 2, 3].map(() => createStrongPlayer())));
+    case 'prev': return goFrame(ui.replay.round, ui.replay.index - 1);
+    case 'forward': return goFrame(ui.replay.round, ui.replay.index + 1);
+    case 'own': return nextOwn();
+    case 'close': ui.replay = null; ui.selected = null; return run();
+    case 'takeover': {
+      const s = now(), seat = seatNow();
+      ui.replay = null; ui.tab = 'hand';
+      session.takeOver(s, seat);
+      return jumped(true);
+    }
     case 'review': ui.overlay = false; ui.tab = 'log'; render(); return $('panel').scrollIntoView({ block: 'nearest' });
     case 'result': ui.overlay = true; return render();
     case 'next': return act({ type: 'next' });
     case 'new':
       if (!ui.confirmNew && session.state.phase !== 'gameEnd') { ui.confirmNew = true; return render(); }
       ui.confirmNew = false;
+      ui.replay = null;
       session.start(Number($('length').value));
       return jumped(true);
   }
 });
 document.addEventListener('change', (e) => {
+  if (e.target.id === 'record-file' && e.target.files[0]) return void loadFile(e.target.files[0]);
+  if (e.target.id === 'rp-round') return goFrame(Number(e.target.value), 0);
+  if (e.target.id === 'rp-seat') { ui.replay.seat = Number(e.target.value); ui.selected = null; ui.read = { group: '', index: 0 }; return run(); }
   const k = e.target.dataset?.pref;
   if (!k) return;
   prefs[k] = e.target.checked;
@@ -2041,6 +3072,7 @@ document.addEventListener('change', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.target.closest('input,select,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (ui.replay && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); return goFrame(ui.replay.round, ui.replay.index + (e.key === 'ArrowLeft' ? -1 : 1)); }
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
     const tiles = [...document.querySelectorAll('#hand button:not(:disabled)')].map((b) => Number(b.dataset.tile));
     if (!tiles.length) return;
@@ -2049,7 +3081,7 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     render();
   } else if (e.key === 'Enter' && ui.selected !== null && !e.target.closest('button')) pickTile(ui.selected);
-  else if (e.key === 'z') jumped(session.undo(prefs));
+  else if (e.key === 'z' && !ui.replay) jumped(session.undo(prefs));
 });
 
 document.body.insertAdjacentHTML('afterbegin', tileSymbols());
