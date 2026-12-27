@@ -83,7 +83,7 @@ function playRound(seed) {
   // 起家を席0に揃えて配り直す
   while (s.startDealer !== s.turn) s = { ...newGame({ seed: seed += 1000 }) };
   if (s.startDealer !== 0) return playRound(seed + 1);
-  const P = [createSpeedPlayer(), createStrongPlayer(), createStrongPlayer(), createStrongPlayer()], start = s, log = [];
+  const P = [0, 1, 2, 3].map(() => createSpeedPlayer()), start = s, log = [];
   let x = seed;
   while (s.phase !== 'roundEnd') {
     const [q, l] = Object.entries(legalActions(s))[0], p = Number(q);
@@ -151,7 +151,7 @@ function toMjlog({ start, end, log }) {
 }
 test('天鳳形式（JSON・mjlog）の牌譜を読み、同じ結末まで再現できる', () => {
   const kinds = new Set();
-  for (let seed = 1; seed <= 24; seed++) {
+  for (let seed = 1; seed <= 120; seed++) {
     const g = playRound(seed * 7);
     for (const m of g.end.melds.flat()) kinds.add(m.type);
     kinds.add(g.end.result.type);
