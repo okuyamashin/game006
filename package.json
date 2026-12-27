@@ -1,0 +1,11 @@
+{
+  "name": "game006-mahjong",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node tools/build.mjs",
+    "start": "node tools/serve.mjs",
+    "arena": "node tools/arena.mjs"
+  }
+}

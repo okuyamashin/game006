@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>考える麻雀</title>
+<meta name="claude:search" content="4人打ちリーチ麻雀のゲーム。3人のAIと対局しながら、一手ごとに戻してやり直し、候補の和了率・打点・放銃率を比べて考えられる。緑の雀卓に河と手牌が並び、横に分析・危険度・履歴の欄がある。麻雀の練習、何切る、牌譜検討、mahjong trainer。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="src/ui/style.css">
+</head>
+<body>
+<header>
+  <h1>考える麻雀</h1>
+  <div class="tools">
+    <button id="undo" data-do="undo">一手戻す</button>
+    <label class="check"><input type="checkbox" id="opt-open" data-pref="open">他家の手牌を見る</label>
+    <label class="check"><input type="checkbox" id="opt-fast" data-pref="fast">速く進める</label>
+    <label class="check"><input type="checkbox" id="opt-nocall" data-pref="nocall">鳴かない</label>
+    <select id="length" aria-label="対局の長さ"><option value="4">東風戦</option><option value="8">半荘戦</option></select>
+    <button id="new" data-do="new">新しい対局</button>
+  </div>
+</header>
+<main>
+  <section class="play">
+    <div class="board"><div id="table"></div><div id="overlay" hidden></div></div>
+    <div class="info"><div id="dora"></div><div id="status"></div></div>
+    <div id="hand"></div>
+    <div id="actions"></div>
+  </section>
+  <aside>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="think">分析</button><button role="tab" data-tab="danger">相手と危険度</button><button role="tab" data-tab="log">履歴・やり直し</button></div>
+    <div id="panel"></div>
+  </aside>
+</main>
+<script type="module" src="src/ui/app.js"></script>
+</body>
+</html>
