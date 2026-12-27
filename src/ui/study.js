@@ -104,11 +104,11 @@ export function spoken(n) {
 // ---- 牌譜 ----
 export function recordPanel(rp, error, describe) {
   if (!rp) {
-    return `<h2>牌譜を一手ずつ追う</h2><p>天鳳の牌譜を貼り付けると、その対局を卓の上で再生します。次の一手を予想してから進めたり、途中の局面から自分で打ったりできます。</p>
+    return `<h2>牌譜を一手ずつ追う</h2><p>牌譜を貼り付けると、その対局を卓の上で再生します。次の一手を予想してから進めたり、途中の局面から自分で打ったりできます。</p>
     <label for="record-text">牌譜の内容</label><textarea id="record-text" rows="5" placeholder='{"title":…,"log":[…]} または <mjloggm …>'></textarea>${error ? `<p class="warn">${escapeText(error)}</p>` : ''}
     <div class="row left"><button class="main" data-do="load">この牌譜を開く</button><label class="file">ファイルから開く<input type="file" id="record-file" accept=".json,.mjlog,.xml,.txt,.gz"></label></div>
     <h3>牌譜が手元にないとき</h3><p>AI同士の1局をその場で作って追えます。プロの対局ではありません。</p><button data-do="sample">AI同士の対局を見る</button>
-    <h3>使える形式</h3><p class="note">天鳳の牌譜エディタ（tenhou.net/6）の JSON と、mjlog 形式（.gz も可）に対応しています。4人打ちのみです。読み込んだ内容は、このページの外へ送りません。</p>`;
+    <h3>使える形式</h3><p class="note">tenhou.net/6 と同じ書式の JSON と、mjlog 形式（.gz も可）が読めます。4人打ちのみです。読み込んだ内容は、このページの外へ送りません。</p><p class="note">自分で書き起こしたものなど、使ってよい牌譜を開いてください。天鳳で公開されている牌譜は、天鳳での対戦を必要としないサービスへの応用が認められていないため、使う前に天鳳への確認が必要です。</p>`;
   }
   const rd = rp.record.rounds[rp.round];
   return `<h2>${escapeText(rp.record.title)}</h2>
